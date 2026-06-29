@@ -185,8 +185,8 @@ function Index() {
                 <span className="text-accent">Belen</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-warm-muted lg:mx-0">
-                An Efficiently Lazy Developer that will wipe out busywork so{" "}
-                <span className="font-semibold text-foreground">you can focus on what matters.</span>
+                An Efficiently Lazy Developer that will wipe out busywork so you can{" "}
+                <span className="font-semibold text-foreground">focus on what matters.</span>
               </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                 <a
