@@ -1,29 +1,458 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  ArrowDown,
+  CheckCircle,
+  Code,
+  FileCode,
+  Mail,
+  Menu,
+  Phone,
+  Send,
+  Slack,
+  Table,
+  Trello,
+  Workflow,
+  X,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Robb Andrei L. Belen — AI Automation Specialist" },
+      { name: "description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { property: "og:title", content: "Robb Andrei L. Belen — AI Automation Specialist" },
+      { property: "og:description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Tech Stack", href: "#tech" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
+
+const techItems = [
+  { name: "Make.com", renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
+  { name: "Zapier", renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
+  { name: "n8n", renderIcon: () => <span className="text-lg font-semibold">n8</span> },
+  { name: "Java", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
+  { name: "HTML", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
+  { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
+  { name: "Google Sheets", renderIcon: () => <Table size={26} strokeWidth={1.5} /> },
+  { name: "Slack", renderIcon: () => <Slack size={26} strokeWidth={1.5} /> },
+  { name: "Trello", renderIcon: () => <Trello size={26} strokeWidth={1.5} /> },
+];
+
+const experiences = [
+  {
+    period: "December 2025 – March 2026",
+    role: "Batch 3 Work Immersion Group Leader",
+    org: "The ARC (Academic Resource Center)",
+    highlights: [
+      "Served as the group leader handling a team of 6 members during work experience.",
+      "Directed and filmed a promotional video for the ARC library to boost engagement.",
+      "Managed team dynamics, aligning members with different ideals and attitudes to deliver a polished final video product.",
+    ],
+  },
+  {
+    period: "August 2025 – March 2026",
+    role: "Research Assistant Leader",
+    org: "Senior High School Research Project",
+    highlights: [
+      "Co-led a research team to ensure smooth data gathering and academic paper development.",
+      "Followed up on tasks for individual members to maintain project momentum and meet deadlines.",
+      "Collaborated heavily on the research process while maintaining organization within the group.",
+    ],
+  },
+];
+
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = `Message from ${form.name}`;
+    const body = `Name: ${form.name}%0D%0AEmail: ${form.email}%0D%0A%0D%0A${form.message}`;
+    window.location.href = `mailto:robbandrei.belen@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    setSubmitted(true);
+    setForm({ name: "", email: "", message: "" });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header / Navigation */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
+        <div className="container-tight flex h-16 items-center justify-between">
+          <a href="#" className="text-lg font-semibold tracking-tight text-foreground">
+            RAB
+          </a>
+
+          <nav className="hidden items-center gap-8 md:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+            >
+              Get in touch
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground md:hidden"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="border-t border-border/50 bg-background md:hidden">
+            <nav className="container-tight flex flex-col gap-4 py-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              >
+                Get in touch
+              </a>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* Hero / Header Section */}
+        <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
+              AI Automation Specialist
+            </p>
+            <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              Robb Andrei{" "}
+              <span className="text-muted-foreground">L. Belen</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              >
+                <Mail size={18} />
+                Contact me
+              </a>
+              <a
+                href="#about"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                Learn more
+                <ArrowDown size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* About / Objective */}
+        <section id="about" className="section-padding border-t border-border/50 bg-card">
+          <div className="container-tight">
+            <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+              <div>
+                <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  About
+                </h2>
+                <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
+              </div>
+              <div className="space-y-6">
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                  I’m an AI Automation Specialist focused on turning repetitive business tasks into reliable, automated workflows. I work with platforms like{" "}
+                  <span className="text-foreground">Make.com</span>,{" "}
+                  <span className="text-foreground">Zapier</span>, and{" "}
+                  <span className="text-foreground">n8n</span> to connect apps, move data, and keep teams running without manual busywork.
+                </p>
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                  My background combines automation, project management, and leadership. I bring a structured approach to every workflow — from mapping triggers to testing outputs — so businesses get clean, dependable data and more time back in their day.
+                </p>
+                <div className="grid gap-4 pt-4 sm:grid-cols-2">
+                  <div className="rounded-xl border border-border/60 bg-background p-5">
+                    <CheckCircle className="mb-3 text-accent" size={22} />
+                    <p className="font-medium text-foreground">Academic Excellence</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Awarded for outstanding scholastic performance.</p>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-background p-5">
+                    <Workflow className="mb-3 text-accent" size={22} />
+                    <p className="font-medium text-foreground">Workflow Delivery</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Built and directed projects under real team dynamics.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Tech Stack Grid */}
+        <section id="tech" className="section-padding">
+          <div className="container-tight">
+            <div className="mb-12 max-w-2xl">
+              <p className="text-sm font-medium uppercase tracking-widest text-accent">Tools & Technologies</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Tech Stack
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                The platforms and languages I use to design, build, and maintain automation workflows.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {techItems.map((item) => (
+                <div
+                  key={item.name}
+                  className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/40 hover:bg-card/80"
+                >
+                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
+                    {item.renderIcon()}
+                  </div>
+                  <div>
+                    <p className="text-lg font-medium text-foreground">{item.name}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="section-padding border-t border-border/50 bg-card">
+          <div className="container-tight">
+            <div className="mb-12 max-w-2xl">
+              <p className="text-sm font-medium uppercase tracking-widest text-accent">Work & Leadership</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Experience
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Leadership roles that sharpened my project management, communication, and workflow skills.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              {experiences.map((exp, index) => (
+                <div
+                  key={index}
+                  className="relative rounded-2xl border border-border/60 bg-background p-8 lg:p-10"
+                >
+                  <div className="absolute left-0 top-0 h-full w-1 rounded-l-2xl bg-accent" />
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <p className="text-sm font-medium uppercase tracking-widest text-accent">{exp.period}</p>
+                      <h3 className="mt-2 text-xl font-semibold text-foreground sm:text-2xl">{exp.role}</h3>
+                      <p className="mt-1 text-muted-foreground">{exp.org}</p>
+                    </div>
+                  </div>
+                  <ul className="mt-6 space-y-3">
+                    {exp.highlights.map((highlight, hIndex) => (
+                      <li key={hIndex} className="flex items-start gap-3 text-muted-foreground">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span className="leading-relaxed">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 rounded-2xl border border-border/60 bg-background p-8 lg:p-10">
+              <h3 className="text-xl font-semibold text-foreground">Education</h3>
+              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <p className="font-medium text-foreground">Lyceum of the Philippines University – Cavite</p>
+                  <p className="mt-1 text-muted-foreground">TVL-ICT · Graduated 2026</p>
+                </div>
+                <div>
+                  <p className="font-medium text-foreground">Advanced Coursework</p>
+                  <p className="mt-1 text-muted-foreground">Information and Communication Technology, Java Programming Language</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="section-padding">
+          <div className="container-tight">
+            <div className="grid gap-12 lg:grid-cols-2">
+              <div>
+                <p className="text-sm font-medium uppercase tracking-widest text-accent">Get in Touch</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  Contact
+                </h2>
+                <p className="mt-4 max-w-md text-lg text-muted-foreground">
+                  Have a workflow to automate or a project in mind? Send a message and I’ll respond as soon as possible.
+                </p>
+
+                <div className="mt-8 space-y-4">
+                  <a
+                    href="mailto:robbandrei.belen@gmail.com"
+                    className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-accent/40"
+                  >
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-accent-teal-subtle text-accent">
+                      <Mail size={20} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm text-muted-foreground">Email</p>
+                      <p className="truncate font-medium text-foreground">robbandrei.belen@gmail.com</p>
+                    </div>
+                  </a>
+                  <a
+                    href="tel:+6339638354144"
+                    className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-accent/40"
+                  >
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-accent-teal-subtle text-accent">
+                      <Phone size={20} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm text-muted-foreground">Phone</p>
+                      <p className="truncate font-medium text-foreground">(63) 396-8354-1444</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border/60 bg-card p-6 sm:p-8">
+                {submitted ? (
+                  <div className="flex flex-col items-center justify-center py-12 text-center">
+                    <div className="grid h-14 w-14 place-items-center rounded-full bg-accent-teal-subtle text-accent">
+                      <Send size={24} />
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold text-foreground">Message ready</h3>
+                    <p className="mt-2 text-muted-foreground">Your email client should open with the message. If not, send directly to robbandrei.belen@gmail.com.</p>
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="mt-6 text-sm font-medium text-accent hover:underline"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleFormSubmit} className="space-y-5">
+                    <div>
+                      <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">
+                        Name
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
+                        placeholder="Your name"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
+                        Email
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
+                        placeholder="you@example.com"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
+                        Message
+                      </label>
+                      <textarea
+                        id="message"
+                        required
+                        rows={5}
+                        value={form.message}
+                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
+                        placeholder="Tell me about your project or workflow..."
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                    >
+                      <Send size={18} />
+                      Send message
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-border/50 py-8">
+        <div className="container-tight flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Robb Andrei L. Belen. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Email
+            </a>
+            <a href="tel:+6339638354144" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Phone
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
+  );
+}
+
+function JavaIcon({ size = 24, strokeWidth = 1.5 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M16 18c2.5-.5 4-1.5 4-3 0-2.5-3.5-3.5-3.5-5.5 0-1.5 1.5-2.5 1.5-4.5 0-3-3.5-4-7-4s-7 1-7 4c0 2 1.5 3 1.5 4.5 0 2-3.5 3-3.5 5.5 0 1.5 1.5 2.5 4 3" />
+      <path d="M9 19c0 1.5 1.5 3 3 3s3-1.5 3-3" />
+      <path d="M9 22h6" />
+    </svg>
   );
 }
