@@ -206,9 +206,9 @@ function Index() {
               </div>
             </div>
 
-            <div className="flex justify-center lg:justify-end">
+            <div className="flex justify-center lg:justify-center lg:pl-8">
               <div className="relative">
-                <div className="h-56 w-56 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_50px_-12px_oklch(0.62_0.13_150/0.45)] sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
                   <img
                     src={robbPortrait.url}
                     alt="Robb Andrei Belen"
