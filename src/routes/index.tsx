@@ -36,15 +36,15 @@ const navLinks = [
 ];
 
 const techItems = [
-  { name: "Make.com", icon: "Mk" },
-  { name: "Zapier", icon: "Zr" },
-  { name: "n8n", icon: "n8" },
-  { name: "Java", icon: JavaIcon },
-  { name: "HTML", icon: FileCode },
-  { name: "CSS", icon: Code },
-  { name: "Google Sheets", icon: Table },
-  { name: "Slack", icon: Slack },
-  { name: "Trello", icon: Trello },
+  { name: "Make.com", renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
+  { name: "Zapier", renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
+  { name: "n8n", renderIcon: () => <span className="text-lg font-semibold">n8</span> },
+  { name: "Java", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
+  { name: "HTML", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
+  { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
+  { name: "Google Sheets", renderIcon: () => <Table size={26} strokeWidth={1.5} /> },
+  { name: "Slack", renderIcon: () => <Slack size={26} strokeWidth={1.5} /> },
+  { name: "Trello", renderIcon: () => <Trello size={26} strokeWidth={1.5} /> },
 ];
 
 const experiences = [
