@@ -39,10 +39,9 @@ const navLinks = [
 ];
 
 const portfolioItems = [
-  { title: "On the line", caption: "Studio portrait — 2026", image: robbPortrait.url as string | null },
+  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
