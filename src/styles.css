@@ -98,6 +98,7 @@
   --sidebar-ring: oklch(0.62 0.13 150);
   --accent-teal: oklch(0.62 0.13 150);
   --accent-teal-subtle: oklch(0.62 0.13 150 / 0.15);
+  --warm-muted: oklch(0.72 0.03 70);
 }
 
 .dark {
