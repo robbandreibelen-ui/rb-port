@@ -175,7 +175,7 @@ function Index() {
       <main>
         {/* Hero / Header Section */}
         <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
-          <div className="max-w-3xl">
+          <div className="reveal max-w-3xl">
             <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
               AI Automation Specialist
             </p>
