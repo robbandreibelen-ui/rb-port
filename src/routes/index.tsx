@@ -177,9 +177,6 @@ function Index() {
         <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
           <div className="reveal grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <p className="mb-4 max-w-2xl text-xl font-semibold leading-snug text-foreground sm:text-2xl lg:text-3xl">
-                An Efficiently Lazy Developer that will wipe out busywork so you can focus on what matters.
-              </p>
               <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
                 AI Automation Specialist
               </p>
@@ -187,8 +184,8 @@ function Index() {
                 Robb Andrei{" "}
                 <span className="text-accent">Belen</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
-                I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
+              <p className="mt-6 max-w-2xl text-xl font-semibold leading-snug text-foreground sm:text-2xl lg:text-3xl lg:mx-0">
+                An Efficiently Lazy Developer that will wipe out busywork so you can focus on what matters.
               </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                 <a
