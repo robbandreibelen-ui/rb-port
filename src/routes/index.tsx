@@ -175,18 +175,8 @@ function Index() {
       <main>
         {/* Hero / Header Section */}
         <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
-          <div className="reveal flex flex-col items-center text-center lg:items-start lg:text-left">
-            <div className="mb-8 relative">
-              <div className="h-40 w-40 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_40px_-12px_oklch(0.62_0.13_150/0.45)]">
-                <img
-                  src={robbPortrait.url}
-                  alt="Robb Andrei Belen"
-                  className="h-full w-full rounded-full object-cover"
-                />
-              </div>
-              <span className="absolute bottom-2 right-2 h-5 w-5 rounded-full border-2 border-background bg-accent" />
-            </div>
-            <div className="max-w-3xl">
+          <div className="reveal grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
               <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
                 AI Automation Specialist
               </p>
@@ -212,6 +202,19 @@ function Index() {
                   Learn more
                   <ArrowDown size={18} />
                 </a>
+              </div>
+            </div>
+
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative">
+                <div className="h-56 w-56 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_50px_-12px_oklch(0.62_0.13_150/0.45)] sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+                  <img
+                    src={robbPortrait.url}
+                    alt="Robb Andrei Belen"
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                </div>
+                <span className="absolute bottom-4 right-4 h-5 w-5 rounded-full border-2 border-background bg-accent" />
               </div>
             </div>
           </div>
