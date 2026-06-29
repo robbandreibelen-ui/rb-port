@@ -32,8 +32,16 @@ export const Route = createFileRoute("/")({
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Tech Stack", href: "#tech" },
+  { label: "Portfolio", href: "#portfolio" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
+];
+
+const portfolioItems = [
+  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
