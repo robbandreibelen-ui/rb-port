@@ -235,26 +235,16 @@ function Index() {
               </div>
               <div className="space-y-6">
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  I’m an AI Automation Specialist focused on turning repetitive business tasks into reliable, automated workflows. I work with platforms like{" "}
+                  I am an IT student and automation builder who loves being lazy in a smart way. I use tools like{" "}
                   <span className="text-foreground">Make.com</span>,{" "}
                   <span className="text-foreground">Zapier</span>, and{" "}
-                  <span className="text-foreground">n8n</span> to connect apps, move data, and keep teams running without manual busywork.
+                  <span className="text-foreground">n8n</span>{" "}
+                  to kill boring, repetitive tasks and build highly efficient AI workflows.
                 </p>
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  My background combines automation, project management, and leadership. I bring a structured approach to every workflow — from mapping triggers to testing outputs — so businesses get clean, dependable data and more time back in their day.
+                  When I am not busy, you can usually find me listening to classic hip-hop, or even reading certain types of comedy mangas like{" "}
+                  <span className="text-foreground">Grand Blue Dreaming</span>. I want to remove unnecessary steps to filter data into clean systems, so let us team up and automate your workload!
                 </p>
-                <div className="grid gap-4 pt-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-border/60 bg-background p-5">
-                    <CheckCircle className="mb-3 text-accent" size={22} />
-                    <p className="font-medium text-foreground">Academic Excellence</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Awarded for outstanding scholastic performance.</p>
-                  </div>
-                  <div className="rounded-xl border border-border/60 bg-background p-5">
-                    <Workflow className="mb-3 text-accent" size={22} />
-                    <p className="font-medium text-foreground">Workflow Delivery</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Built and directed projects under real team dynamics.</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
