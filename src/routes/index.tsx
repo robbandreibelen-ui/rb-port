@@ -20,10 +20,10 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { name: "description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
-      { property: "og:title", content: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { property: "og:description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { title: "Robb Andrei Belen — AI Automation Specialist" },
+      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
+      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
     ],
   }),
   component: Index,
