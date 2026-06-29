@@ -184,7 +184,7 @@ function Index() {
                 Robb Andrei{" "}
                 <span className="text-accent">Belen</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-xl font-semibold leading-snug tracking-tight text-accent sm:text-2xl lg:text-3xl lg:mx-0">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-warm-muted lg:mx-0">
                 An Efficiently Lazy Developer that will wipe out busywork so you can focus on what matters.
               </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
