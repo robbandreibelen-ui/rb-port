@@ -274,7 +274,7 @@ function Index() {
         </section>
 
         {/* Portfolio */}
-        <section id="portfolio" className="section-padding border-t border-border/50 bg-card">
+        <section id="portfolio" className="section-padding border-t border-border/50">
           <div className="container-tight">
             <div className="mb-12 max-w-2xl reveal">
               <p className="text-sm font-medium uppercase tracking-widest text-accent">Selected Work</p>
