@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 import {
   ArrowDown,
   CheckCircle,
@@ -19,10 +20,10 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { name: "description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
-      { property: "og:title", content: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { property: "og:description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { title: "Robb Andrei Belen — AI Automation Specialist" },
+      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
+      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
     ],
   }),
   component: Index,
@@ -31,8 +32,16 @@ export const Route = createFileRoute("/")({
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Tech Stack", href: "#tech" },
+  { label: "Portfolio", href: "#portfolio" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
+];
+
+const portfolioItems = [
+  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
@@ -75,6 +84,23 @@ function Index() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = `Message from ${form.name}`;
@@ -105,7 +131,7 @@ function Index() {
             ))}
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              className="inline-flex items-center justify-center rounded-full press bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
             >
               Get in touch
             </a>
@@ -137,7 +163,7 @@ function Index() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                className="inline-flex items-center justify-center rounded-full press bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 Get in touch
               </a>
@@ -149,13 +175,13 @@ function Index() {
       <main>
         {/* Hero / Header Section */}
         <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
-          <div className="max-w-3xl">
+          <div className="reveal max-w-3xl">
             <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
               AI Automation Specialist
             </p>
             <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               Robb Andrei{" "}
-              <span className="text-muted-foreground">L. Belen</span>
+              <span className="text-accent">Belen</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
@@ -163,7 +189,7 @@ function Index() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 <Mail size={18} />
                 Contact me
@@ -233,7 +259,7 @@ function Index() {
               {techItems.map((item) => (
                 <div
                   key={item.name}
-                  className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/40 hover:bg-card/80"
+                  className="reveal glow-hover group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 hover:border-accent/40"
                 >
                   <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
                     {item.renderIcon()}
@@ -246,6 +272,53 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Portfolio */}
+        <section id="portfolio" className="section-padding border-t border-border/50">
+          <div className="container-tight">
+            <div className="mb-12 max-w-2xl reveal">
+              <p className="text-sm font-medium uppercase tracking-widest text-accent">Selected Work</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Portfolio
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                A growing collection of automations, builds, and projects I've shipped.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {portfolioItems.map((item, idx) => (
+                <figure
+                  key={idx}
+                  className="reveal glow-hover group relative overflow-hidden rounded-2xl border border-border/60 bg-background"
+                >
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-sm uppercase tracking-widest text-muted-foreground">
+                        Image pending
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{item.title}</p>
+                      <p className="text-xs text-muted-foreground">{item.caption}</p>
+                    </div>
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
 
         {/* Experience */}
         <section id="experience" className="section-padding border-t border-border/50 bg-card">
@@ -405,7 +478,7 @@ function Index() {
                     </div>
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg press bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                     >
                       <Send size={18} />
                       Send message
@@ -422,7 +495,7 @@ function Index() {
       <footer className="border-t border-border/50 py-8">
         <div className="container-tight flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Robb Andrei L. Belen. All rights reserved.
+            © {new Date().getFullYear()} Robb Andrei Belen. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
