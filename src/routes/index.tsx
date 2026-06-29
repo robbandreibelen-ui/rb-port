@@ -230,26 +230,19 @@ function Index() {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {techItems.map((item) => {
-                const Icon = typeof item.icon === "string" ? null : item.icon;
-                return (
-                  <div
-                    key={item.name}
-                    className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/40 hover:bg-card/80"
-                  >
-                    <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
-                      {Icon ? (
-                        <Icon size={26} strokeWidth={1.5} />
-                      ) : (
-                        <span className="text-lg font-semibold">{item.icon}</span>
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-lg font-medium text-foreground">{item.name}</p>
-                    </div>
+              {techItems.map((item) => (
+                <div
+                  key={item.name}
+                  className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/40 hover:bg-card/80"
+                >
+                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
+                    {item.renderIcon()}
                   </div>
-                );
-              })}
+                  <div>
+                    <p className="text-lg font-medium text-foreground">{item.name}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
