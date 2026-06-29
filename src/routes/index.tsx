@@ -181,7 +181,7 @@ function Index() {
             </p>
             <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               Robb Andrei{" "}
-              <span className="text-muted-foreground">L. Belen</span>
+              <span className="text-accent">Belen</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
@@ -189,7 +189,7 @@ function Index() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 <Mail size={18} />
                 Contact me
