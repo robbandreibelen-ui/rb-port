@@ -131,7 +131,7 @@ function Index() {
             ))}
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              className="inline-flex items-center justify-center rounded-full press bg-accent px-5 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
             >
               Get in touch
             </a>
@@ -163,7 +163,7 @@ function Index() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                className="inline-flex items-center justify-center rounded-full press bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 Get in touch
               </a>
@@ -478,7 +478,7 @@ function Index() {
                     </div>
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg press bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                     >
                       <Send size={18} />
                       Send message
@@ -495,7 +495,7 @@ function Index() {
       <footer className="border-t border-border/50 py-8">
         <div className="container-tight flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Robb Andrei L. Belen. All rights reserved.
+            © {new Date().getFullYear()} Robb Andrei Belen. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
