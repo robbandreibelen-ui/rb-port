@@ -259,7 +259,7 @@ function Index() {
               {techItems.map((item) => (
                 <div
                   key={item.name}
-                  className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/40 hover:bg-card/80"
+                  className="reveal glow-hover group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 hover:border-accent/40"
                 >
                   <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
                     {item.renderIcon()}
@@ -272,6 +272,53 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Portfolio */}
+        <section id="portfolio" className="section-padding border-t border-border/50 bg-card">
+          <div className="container-tight">
+            <div className="mb-12 max-w-2xl reveal">
+              <p className="text-sm font-medium uppercase tracking-widest text-accent">Selected Work</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Portfolio
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                A growing collection of automations, builds, and projects I've shipped.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {portfolioItems.map((item, idx) => (
+                <figure
+                  key={idx}
+                  className="reveal glow-hover group relative overflow-hidden rounded-2xl border border-border/60 bg-background"
+                >
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-sm uppercase tracking-widest text-muted-foreground">
+                        Image pending
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{item.title}</p>
+                      <p className="text-xs text-muted-foreground">{item.caption}</p>
+                    </div>
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
 
         {/* Experience */}
         <section id="experience" className="section-padding border-t border-border/50 bg-card">
