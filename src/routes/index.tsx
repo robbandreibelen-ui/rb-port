@@ -39,10 +39,9 @@ const navLinks = [
 ];
 
 const portfolioItems = [
-  { title: "On the line", caption: "Studio portrait — 2026", image: robbPortrait.url as string | null },
+  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
@@ -176,32 +175,44 @@ function Index() {
       <main>
         {/* Hero / Header Section */}
         <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
-          <div className="reveal max-w-3xl">
-            <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
-              AI Automation Specialist
-            </p>
-            <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-              Robb Andrei{" "}
-              <span className="text-accent">Belen</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
-                className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-              >
-                <Mail size={18} />
-                Contact me
-              </a>
-              <a
-                href="#about"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-              >
-                Learn more
-                <ArrowDown size={18} />
-              </a>
+          <div className="reveal flex flex-col items-center text-center lg:items-start lg:text-left">
+            <div className="mb-8 relative">
+              <div className="h-40 w-40 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_40px_-12px_oklch(0.62_0.13_150/0.45)]">
+                <img
+                  src={robbPortrait.url}
+                  alt="Robb Andrei Belen"
+                  className="h-full w-full rounded-full object-cover"
+                />
+              </div>
+              <span className="absolute bottom-2 right-2 h-5 w-5 rounded-full border-2 border-background bg-accent" />
+            </div>
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
+                AI Automation Specialist
+              </p>
+              <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                Robb Andrei{" "}
+                <span className="text-accent">Belen</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
+                I build, optimize, and maintain AI workflows using Make.com, Zapier, and n8n — eliminating manual work and delivering clean, structured results for teams.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                <a
+                  href="#contact"
+                  className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+                >
+                  <Mail size={18} />
+                  Contact me
+                </a>
+                <a
+                  href="#about"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  Learn more
+                  <ArrowDown size={18} />
+                </a>
+              </div>
             </div>
           </div>
         </section>
