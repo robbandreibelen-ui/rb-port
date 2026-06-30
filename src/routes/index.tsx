@@ -45,9 +45,9 @@ const portfolioItems = [
 ];
 
 const techItems = [
-  { name: "Make.com", renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
-  { name: "Zapier", renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
-  { name: "n8n", renderIcon: () => <span className="text-lg font-semibold">n8</span> },
+  { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
+  { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
+  { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
   { name: "Java", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
   { name: "HTML", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
   { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
