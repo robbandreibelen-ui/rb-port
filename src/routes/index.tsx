@@ -181,8 +181,9 @@ function Index() {
                 AI Automation Specialist
               </p>
               <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Robb Andrei{" "}
-                <span className="text-accent">Belen</span>
+                <span className="whitespace-nowrap">
+                  Robb Andrei <span className="text-accent">Belen</span>
+                </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-warm-muted lg:mx-0">
                 An Efficiently Lazy Developer that will wipe out busywork so you can{" "}
