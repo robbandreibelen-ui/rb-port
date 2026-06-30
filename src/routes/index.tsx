@@ -45,9 +45,9 @@ const portfolioItems = [
 ];
 
 const techItems = [
-  { name: "Make.com", renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
-  { name: "Zapier", renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
-  { name: "n8n", renderIcon: () => <span className="text-lg font-semibold">n8</span> },
+  { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
+  { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
+  { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
   { name: "Java", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
   { name: "HTML", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
   { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
@@ -266,9 +266,19 @@ function Index() {
               {techItems.map((item) => (
                 <div
                   key={item.name}
-                  className="reveal glow-hover group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 hover:border-accent/40"
+                  className={`reveal glow-hover group flex items-center gap-5 rounded-2xl border p-6 transition-colors ${
+                    item.featured
+                      ? "border-accent/40 bg-accent/[0.03] hover:border-accent/60"
+                      : "border-border/60 bg-card hover:border-accent/40"
+                  }`}
                 >
-                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent-teal-subtle text-accent">
+                  <div
+                    className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl ${
+                      item.featured
+                        ? "bg-accent text-accent-foreground"
+                        : "bg-accent-teal-subtle text-accent"
+                    }`}
+                  >
                     {item.renderIcon()}
                   </div>
                   <div>
