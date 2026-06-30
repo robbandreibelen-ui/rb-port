@@ -42,6 +42,11 @@ const portfolioItems = [
   { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 05", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 06", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 07", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 08", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
