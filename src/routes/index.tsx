@@ -239,7 +239,7 @@ function Index() {
               </div>
               <div className="space-y-6">
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  I am an IT student and automation builder who loves being lazy in a smart way. I use tools like{" "}
+                  I am an IT student and automation builder who loves seeing results. I use tools like{" "}
                   <span className="text-foreground">Make.com</span>,{" "}
                   <span className="text-foreground">Zapier</span>, and{" "}
                   <span className="text-foreground">n8n</span>{" "}
