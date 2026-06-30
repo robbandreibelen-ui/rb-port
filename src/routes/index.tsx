@@ -42,6 +42,11 @@ const portfolioItems = [
   { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
   { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 05", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 06", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 07", caption: "Coming soon", image: null as string | null },
+  { title: "Portfolio piece 08", caption: "Coming soon", image: null as string | null },
 ];
 
 const techItems = [
@@ -303,11 +308,11 @@ function Index() {
               </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-wrap justify-center gap-6">
               {portfolioItems.map((item, idx) => (
                 <figure
                   key={idx}
-                  className="reveal glow-hover group relative overflow-hidden rounded-2xl border border-border/60 bg-background"
+                  className="reveal glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
                   <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
                     {item.image ? (
