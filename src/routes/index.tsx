@@ -5,7 +5,7 @@ import robbPortrait from "@/assets/robb-portrait.png.asset.json";
 import {
   ArrowDown,
   CheckCircle,
-  Code,
+  Database,
   FileCode,
   Link2,
   Mail,
@@ -56,7 +56,7 @@ const techItems = [
   { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
   { name: "JavaScript", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
   { name: "Integration & APIs", renderIcon: () => <Link2 size={26} strokeWidth={1.5} /> },
-  { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
+  { name: "HubSpot & Zoho", renderIcon: () => <Database size={26} strokeWidth={1.5} /> },
   { name: "Google Sheets", renderIcon: () => <Table size={26} strokeWidth={1.5} /> },
   { name: "Slack", renderIcon: () => <Slack size={26} strokeWidth={1.5} /> },
   { name: "Trello", renderIcon: () => <Trello size={26} strokeWidth={1.5} /> },
