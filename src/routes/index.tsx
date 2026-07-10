@@ -22,9 +22,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Robb Andrei Belen — AI Automation Specialist" },
-      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, JavaScript, and workflow automation." },
       { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
-      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, JavaScript, and workflow automation." },
     ],
   }),
   component: Index,
@@ -53,7 +53,7 @@ const techItems = [
   { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
   { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
   { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
-  { name: "Java", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
+  { name: "JavaScript", renderIcon: () => <JavaIcon size={26} strokeWidth={1.5} /> },
   { name: "HTML", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
   { name: "CSS", renderIcon: () => <Code size={26} strokeWidth={1.5} /> },
   { name: "Google Sheets", renderIcon: () => <Table size={26} strokeWidth={1.5} /> },
