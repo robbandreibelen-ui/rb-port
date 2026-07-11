@@ -70,10 +70,10 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   },
 ];
 
-function PortfolioCard({ item }: { item: PortfolioMedia }) {
+function PortfolioCard({ item, aspect = "4/5" }: { item: PortfolioMedia; aspect?: string }) {
   return (
     <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
-      <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
+      <div className="w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background" style={{ aspectRatio: aspect }}>
         {item.type === "image" ? (
           item.src ? (
             <img
@@ -386,8 +386,8 @@ function Index() {
 
                       {/* Second Make image + video side by side */}
                       <div className="grid gap-6 sm:grid-cols-2">
-                        <PortfolioCard item={group.items[1]} />
-                        <PortfolioCard item={group.items[2]} />
+                        <PortfolioCard item={group.items[1]} aspect="16/10" />
+                        <PortfolioCard item={group.items[2]} aspect="16/10" />
                       </div>
                     </div>
                   ) : (
