@@ -39,16 +39,78 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-const portfolioItems = [
-  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 05", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 06", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 07", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 08", caption: "Coming soon", image: null as string | null },
+type PortfolioMedia =
+  | { type: "image"; src: string | null; title: string; caption: string }
+  | { type: "video"; src: string | null; title: string; caption: string };
+
+const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
+  {
+    label: "n8n",
+    items: [
+      { type: "image", src: null, title: "n8n workflow 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 02", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 03", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 04", caption: "Coming soon" },
+    ],
+  },
+  {
+    label: "Make",
+    items: [
+      { type: "image", src: null, title: "Make scenario 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "Make scenario 02", caption: "Coming soon" },
+      { type: "video", src: null, title: "Make demo", caption: "Coming soon" },
+    ],
+  },
+  {
+    label: "Zapier",
+    items: [
+      { type: "image", src: null, title: "Zapier zap 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "Zapier zap 02", caption: "Coming soon" },
+    ],
+  },
 ];
+
+function PortfolioCard({ item }: { item: PortfolioMedia }) {
+  return (
+    <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
+      <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
+        {item.type === "image" ? (
+          item.src ? (
+            <img
+              src={item.src}
+              alt={item.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm uppercase tracking-widest text-muted-foreground">
+              <span className="h-10 w-10 rounded-full border-2 border-dashed border-muted-foreground/30" />
+              Image pending
+            </div>
+          )
+        ) : item.src ? (
+          <video
+            src={item.src}
+            controls
+            className="h-full w-full object-cover"
+            poster=""
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm uppercase tracking-widest text-muted-foreground">
+            <span className="h-10 w-10 rounded-full border-2 border-dashed border-muted-foreground/30" />
+            Video pending
+          </div>
+        )}
+      </div>
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
+        <div>
+          <p className="text-sm font-medium text-foreground">{item.title}</p>
+          <p className="text-xs text-muted-foreground">{item.caption}</p>
+        </div>
+        <span className="h-2 w-2 rounded-full bg-accent" />
+      </figcaption>
+    </figure>
+  );
+}
 
 const techItems = [
   { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
@@ -299,7 +361,7 @@ function Index() {
         {/* Portfolio */}
         <section id="portfolio" className="section-padding border-t border-border/50">
           <div className="container-tight">
-            <div className="mb-12 max-w-2xl reveal">
+            <div className="mb-16 max-w-2xl reveal">
               <p className="text-sm font-medium uppercase tracking-widest text-accent">Selected Work</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 Portfolio
@@ -309,33 +371,33 @@ function Index() {
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-6">
-              {portfolioItems.map((item, idx) => (
-                <figure
-                  key={idx}
-                  className="reveal glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-                >
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-sm uppercase tracking-widest text-muted-foreground">
-                        Image pending
-                      </div>
-                    )}
-                  </div>
-                  <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
-                    <div>
-                      <p className="text-sm font-medium text-foreground">{item.title}</p>
-                      <p className="text-xs text-muted-foreground">{item.caption}</p>
-                    </div>
+            <div className="space-y-16">
+              {portfolioGroups.map((group, gIdx) => (
+                <div key={gIdx} className="reveal">
+                  <h3 className="mb-6 inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-foreground">
                     <span className="h-2 w-2 rounded-full bg-accent" />
-                  </figcaption>
-                </figure>
+                    {group.label}
+                  </h3>
+
+                  {group.label === "Make" ? (
+                    <div className="space-y-6">
+                      {/* First Make image spans full width */}
+                      <PortfolioCard item={group.items[0]} />
+
+                      {/* Second Make image + video side by side */}
+                      <div className="grid gap-6 sm:grid-cols-2">
+                        <PortfolioCard item={group.items[1]} />
+                        <PortfolioCard item={group.items[2]} />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                      {group.items.map((item, iIdx) => (
+                        <PortfolioCard key={iIdx} item={item} />
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </div>
