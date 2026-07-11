@@ -39,15 +39,35 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-const portfolioItems = [
-  { title: "Portfolio piece 01", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 02", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 03", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 04", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 05", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 06", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 07", caption: "Coming soon", image: null as string | null },
-  { title: "Portfolio piece 08", caption: "Coming soon", image: null as string | null },
+type PortfolioMedia =
+  | { type: "image"; src: string | null; title: string; caption: string }
+  | { type: "video"; src: string | null; title: string; caption: string };
+
+const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
+  {
+    label: "n8n",
+    items: [
+      { type: "image", src: null, title: "n8n workflow 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 02", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 03", caption: "Coming soon" },
+      { type: "image", src: null, title: "n8n workflow 04", caption: "Coming soon" },
+    ],
+  },
+  {
+    label: "Make",
+    items: [
+      { type: "image", src: null, title: "Make scenario 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "Make scenario 02", caption: "Coming soon" },
+      { type: "video", src: null, title: "Make demo", caption: "Coming soon" },
+    ],
+  },
+  {
+    label: "Zapier",
+    items: [
+      { type: "image", src: null, title: "Zapier zap 01", caption: "Coming soon" },
+      { type: "image", src: null, title: "Zapier zap 02", caption: "Coming soon" },
+    ],
+  },
 ];
 
 const techItems = [
