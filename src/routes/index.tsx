@@ -379,24 +379,11 @@ function Index() {
                     {group.label}
                   </h3>
 
-                  {group.label === "Make" ? (
-                    <div className="space-y-6">
-                      {/* First Make image spans full width */}
-                      <PortfolioCard item={group.items[0]} />
-
-                      {/* Second Make image + video side by side */}
-                      <div className="grid gap-6 sm:grid-cols-2">
-                        <PortfolioCard item={group.items[1]} />
-                        <PortfolioCard item={group.items[2]} />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                      {group.items.map((item, iIdx) => (
-                        <PortfolioCard key={iIdx} item={item} />
-                      ))}
-                    </div>
-                  )}
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {group.items.map((item, iIdx) => (
+                      <PortfolioCard key={iIdx} item={item} />
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
