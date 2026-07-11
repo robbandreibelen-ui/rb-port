@@ -70,6 +70,48 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   },
 ];
 
+function PortfolioCard({ item }: { item: PortfolioMedia }) {
+  return (
+    <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
+      <div className="aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background">
+        {item.type === "image" ? (
+          item.src ? (
+            <img
+              src={item.src}
+              alt={item.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm uppercase tracking-widest text-muted-foreground">
+              <span className="h-10 w-10 rounded-full border-2 border-dashed border-muted-foreground/30" />
+              Image pending
+            </div>
+          )
+        ) : item.src ? (
+          <video
+            src={item.src}
+            controls
+            className="h-full w-full object-cover"
+            poster=""
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm uppercase tracking-widest text-muted-foreground">
+            <span className="h-10 w-10 rounded-full border-2 border-dashed border-muted-foreground/30" />
+            Video pending
+          </div>
+        )}
+      </div>
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
+        <div>
+          <p className="text-sm font-medium text-foreground">{item.title}</p>
+          <p className="text-xs text-muted-foreground">{item.caption}</p>
+        </div>
+        <span className="h-2 w-2 rounded-full bg-accent" />
+      </figcaption>
+    </figure>
+  );
+}
+
 const techItems = [
   { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
   { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
