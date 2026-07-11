@@ -386,8 +386,8 @@ function Index() {
 
                       {/* Second Make image + video side by side */}
                       <div className="grid gap-6 sm:grid-cols-2">
-                        <PortfolioCard item={group.items[1]} />
-                        <PortfolioCard item={group.items[2]} />
+                        <PortfolioCard item={group.items[1]} aspect="16/10" />
+                        <PortfolioCard item={group.items[2]} aspect="16/10" />
                       </div>
                     </div>
                   ) : (
