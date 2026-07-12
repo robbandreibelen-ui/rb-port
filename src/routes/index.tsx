@@ -147,8 +147,6 @@ const experiences = [
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -166,15 +164,6 @@ function Index() {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = `Message from ${form.name}`;
-    const body = `Name: ${form.name}%0D%0AEmail: ${form.email}%0D%0A%0D%0A${form.message}`;
-    window.location.href = `mailto:robbandrei.belen@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    setSubmitted(true);
-    setForm({ name: "", email: "", message: "" });
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
