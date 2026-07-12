@@ -379,7 +379,7 @@ function Index() {
                     {group.label}
                   </h3>
 
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid gap-6 sm:grid-cols-2">
                     {group.items.map((item, iIdx) => (
                       <PortfolioCard key={iIdx} item={item} />
                     ))}
