@@ -70,7 +70,7 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   },
 ];
 
-function PortfolioCard({ item, aspect = "4/5" }: { item: PortfolioMedia; aspect?: string }) {
+function PortfolioCard({ item, aspect = "16/9" }: { item: PortfolioMedia; aspect?: string }) {
   return (
     <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
       <div className="w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background" style={{ aspectRatio: aspect }}>
