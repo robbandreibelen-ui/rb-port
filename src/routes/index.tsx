@@ -4,14 +4,12 @@ import robbPortrait from "@/assets/robb-portrait.png.asset.json";
 
 import {
   ArrowDown,
-  CheckCircle,
   Database,
   FileCode,
   Link2,
   Mail,
   Menu,
   Phone,
-  Send,
   Slack,
   Table,
   Trello,
