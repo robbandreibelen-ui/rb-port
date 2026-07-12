@@ -436,115 +436,40 @@ function Index() {
 
         {/* Contact */}
         <section id="contact" className="section-padding">
-          <div className="container-tight">
-            <div className="grid gap-12 lg:grid-cols-2">
-              <div>
-                <p className="text-sm font-medium uppercase tracking-widest text-accent">Get in Touch</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  Contact
-                </h2>
-                <p className="mt-4 max-w-md text-lg text-muted-foreground">
-                  Have a workflow to automate or a project in mind? Send a message and I’ll respond as soon as possible.
-                </p>
+          <div className="container-tight text-center">
+            <p className="text-sm font-medium uppercase tracking-widest text-accent">Get in Touch</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Contact
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+              Have a workflow to automate or a project in mind? Reach out directly — I’ll respond as soon as possible.
+            </p>
 
-                <div className="mt-8 space-y-4">
-                  <a
-                    href="mailto:robbandrei.belen@gmail.com"
-                    className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-accent/40"
-                  >
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-accent-teal-subtle text-accent">
-                      <Mail size={20} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm text-muted-foreground">Email</p>
-                      <p className="truncate font-medium text-foreground">robbandrei.belen@gmail.com</p>
-                    </div>
-                  </a>
-                  <a
-                    href="tel:+6339638354144"
-                    className="group flex items-center gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-accent/40"
-                  >
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-accent-teal-subtle text-accent">
-                      <Phone size={20} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm text-muted-foreground">Phone</p>
-                      <p className="truncate font-medium text-foreground">(63) 396-8354-1444</p>
-                    </div>
-                  </a>
+            <div className="mx-auto mt-10 flex max-w-2xl flex-col items-stretch justify-center gap-5 sm:flex-row">
+              <a
+                href="mailto:robbandrei.belen@gmail.com"
+                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
+              >
+                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
+                  <Mail size={24} />
                 </div>
-              </div>
-
-              <div className="rounded-2xl border border-border/60 bg-card p-6 sm:p-8">
-                {submitted ? (
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="grid h-14 w-14 place-items-center rounded-full bg-accent-teal-subtle text-accent">
-                      <Send size={24} />
-                    </div>
-                    <h3 className="mt-4 text-xl font-semibold text-foreground">Message ready</h3>
-                    <p className="mt-2 text-muted-foreground">Your email client should open with the message. If not, send directly to robbandrei.belen@gmail.com.</p>
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="mt-6 text-sm font-medium text-accent hover:underline"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleFormSubmit} className="space-y-5">
-                    <div>
-                      <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">
-                        Name
-                      </label>
-                      <input
-                        id="name"
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
-                        Email
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        required
-                        value={form.email}
-                        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
-                        placeholder="you@example.com"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
-                        Message
-                      </label>
-                      <textarea
-                        id="message"
-                        required
-                        rows={5}
-                        value={form.message}
-                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-accent focus:ring-1 focus:ring-accent"
-                        placeholder="Tell me about your project or workflow..."
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg press bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-                    >
-                      <Send size={18} />
-                      Send message
-                    </button>
-                  </form>
-                )}
-              </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-muted-foreground">Email</p>
+                  <p className="truncate text-lg font-semibold text-foreground">robbandrei.belen@gmail.com</p>
+                </div>
+              </a>
+              <a
+                href="tel:+6339638354144"
+                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
+              >
+                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
+                  <Phone size={24} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-muted-foreground">Phone</p>
+                  <p className="truncate text-lg font-semibold text-foreground">(63) 396-8354-1444</p>
+                </div>
+              </a>
             </div>
           </div>
         </section>
