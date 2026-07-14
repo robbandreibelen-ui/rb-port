@@ -79,9 +79,24 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   },
 ];
 
-function PortfolioCard({ item, aspect = "16/9" }: { item: PortfolioMedia; aspect?: string }) {
+function PortfolioCard({
+  item,
+  aspect = "16/9",
+  onClick,
+}: {
+  item: PortfolioMedia;
+  aspect?: string;
+  onClick?: () => void;
+}) {
+  const hasMedia = Boolean(item.src);
+
   return (
-    <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
+    <figure
+      onClick={onClick}
+      className={`glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background ${
+        hasMedia ? "cursor-pointer" : ""
+      }`}
+    >
       <div className="w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background" style={{ aspectRatio: aspect }}>
         {item.type === "image" ? (
           item.src ? (
@@ -110,6 +125,15 @@ function PortfolioCard({ item, aspect = "16/9" }: { item: PortfolioMedia; aspect
           </div>
         )}
       </div>
+
+      {hasMedia && (
+        <div className="absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30">
+            <Maximize2 size={22} />
+          </div>
+        </div>
+      )}
+
       <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
         <div>
           <p className="text-sm font-medium text-foreground">{item.title}</p>
