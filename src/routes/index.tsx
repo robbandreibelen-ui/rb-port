@@ -202,6 +202,14 @@ function Index() {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setActiveMedia(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header / Navigation */}
