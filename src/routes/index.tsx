@@ -308,8 +308,18 @@ function Index() {
             </div>
 
             <div className="flex justify-center lg:justify-center lg:pl-8">
-              <div className="relative">
-                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+              <div
+                className="group relative cursor-pointer"
+                onClick={() =>
+                  setActiveMedia({
+                    type: "image",
+                    src: robbPortrait.url,
+                    title: "Robb Andrei Belen",
+                    caption: "AI Automation Specialist",
+                  })
+                }
+              >
+                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] transition-transform duration-300 group-hover:scale-[1.02] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
                   <img
                     src={robbPortrait.url}
                     alt="Robb Andrei Belen"
@@ -317,6 +327,11 @@ function Index() {
                   />
                 </div>
                 <span className="absolute bottom-4 right-4 h-5 w-5 rounded-full border-2 border-background bg-accent" />
+                <div className="absolute inset-0 flex items-center justify-center rounded-full bg-background/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30">
+                    <Maximize2 size={22} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
