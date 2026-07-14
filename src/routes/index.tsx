@@ -182,6 +182,8 @@ const experiences = [
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeMedia, setActiveMedia] = useState<PortfolioMedia | null>(null);
+
 
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
