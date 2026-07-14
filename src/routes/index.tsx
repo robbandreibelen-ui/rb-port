@@ -5,6 +5,8 @@ import n8n2 from "@/assets/n8n-2.png.asset.json";
 import n8n3 from "@/assets/n8n-3.png.asset.json";
 import n8n4 from "@/assets/n8n-4.png.asset.json";
 import n8n5 from "@/assets/n8n-5.png.asset.json";
+import make6 from "@/assets/make-6.png.asset.json";
+import make7 from "@/assets/make-7.png.asset.json";
 
 import {
   ArrowDown,
