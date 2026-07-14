@@ -553,7 +553,7 @@ function Lightbox({
   media: PortfolioMedia | null;
   onClose: () => void;
 }) {
-  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   if (!media || !media.src) return null;
 
