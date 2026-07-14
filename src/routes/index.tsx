@@ -540,6 +540,8 @@ function Index() {
           </div>
         </div>
       </footer>
+
+      <Lightbox media={activeMedia} onClose={() => setActiveMedia(null)} />
     </div>
   );
 }
