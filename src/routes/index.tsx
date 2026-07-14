@@ -49,10 +49,10 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   {
     label: "n8n",
     items: [
-      { type: "image", src: null, title: "n8n workflow 01", caption: "Coming soon" },
-      { type: "image", src: null, title: "n8n workflow 02", caption: "Coming soon" },
-      { type: "image", src: null, title: "n8n workflow 03", caption: "Coming soon" },
-      { type: "image", src: null, title: "n8n workflow 04", caption: "Coming soon" },
+      { type: "image", src: n8n2.url, title: "Inbound Lead Scoring & Zoho CRM Sync", caption: "AI intent routing to CRM + Slack" },
+      { type: "image", src: n8n3.url, title: "Weekly Competitor Price Check", caption: "Scrape, analyze, alert to Discord" },
+      { type: "image", src: n8n4.url, title: "Lead Fit Analyzer", caption: "AI classification + nurture email" },
+      { type: "image", src: n8n5.url, title: "Lead Enrichment Workflow", caption: "Apollo + Gemini tiered outreach" },
     ],
   },
   {
