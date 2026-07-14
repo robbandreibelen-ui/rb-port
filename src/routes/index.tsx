@@ -8,6 +8,8 @@ import n8n5 from "@/assets/n8n-5.png.asset.json";
 import make6 from "@/assets/make-6.png.asset.json";
 import make7 from "@/assets/make-7.png.asset.json";
 import makeLeadFitScoringVideo from "@/assets/lead-fit-scoring-crm-routing.mp4.asset.json";
+import zapier8 from "@/assets/zapier-8.png.asset.json";
+import zapier9 from "@/assets/zapier-9.png.asset.json";
 
 import {
   ArrowDown,
