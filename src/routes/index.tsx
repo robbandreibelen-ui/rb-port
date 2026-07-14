@@ -546,6 +546,91 @@ function Index() {
   );
 }
 
+function Lightbox({
+  media,
+  onClose,
+}: {
+  media: PortfolioMedia | null;
+  onClose: () => void;
+}) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  if (!media || !media.src) return null;
+
+  async function togglePip() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    try {
+      if ((document as any).pictureInPictureElement) {
+        await (document as any).exitPictureInPicture?.();
+      } else {
+        await (video as any).requestPictureInPicture?.();
+      }
+    } catch {
+      // PiP not supported or blocked
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4 backdrop-blur-md"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={media.title}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground"
+        aria-label="Close"
+      >
+        <X size={22} />
+      </button>
+
+      <div
+        className="relative w-full max-w-5xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-2xl">
+          {media.type === "image" ? (
+            <img
+              src={media.src}
+              alt={media.title}
+              className="max-h-[80vh] w-full object-contain"
+            />
+          ) : (
+            <div className="relative">
+              <video
+                ref={videoRef}
+                src={media.src}
+                controls
+                autoPlay
+                className="max-h-[80vh] w-full object-contain"
+              />
+              <button
+                type="button"
+                onClick={togglePip}
+                className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                aria-label="Toggle picture in picture"
+                title="Toggle picture in picture"
+              >
+                <PictureInPicture size={18} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 text-center">
+          <p className="text-lg font-semibold text-foreground">{media.title}</p>
+          <p className="text-sm text-muted-foreground">{media.caption}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function JavaIcon({ size = 24, strokeWidth = 1.5 }: { size?: number; strokeWidth?: number }) {
   return (
     <svg
