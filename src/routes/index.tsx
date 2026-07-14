@@ -8,6 +8,8 @@ import n8n5 from "@/assets/n8n-5.png.asset.json";
 import make6 from "@/assets/make-6.png.asset.json";
 import make7 from "@/assets/make-7.png.asset.json";
 import makeLeadFitScoringVideo from "@/assets/lead-fit-scoring-crm-routing.mp4.asset.json";
+import zapier8 from "@/assets/zapier-8.png.asset.json";
+import zapier9 from "@/assets/zapier-9.png.asset.json";
 
 import {
   ArrowDown,
@@ -69,8 +71,8 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   {
     label: "Zapier",
     items: [
-      { type: "image", src: null, title: "Zapier zap 01", caption: "Coming soon" },
-      { type: "image", src: null, title: "Zapier zap 02", caption: "Coming soon" },
+      { type: "image", src: zapier9.url, title: "AI Lead Fit Routing (High/Medium/Low)", caption: "Google Forms → AI scoring → Zoho CRM & Slack" },
+      { type: "image", src: zapier8.url, title: "Lead Qualification with Error Handling", caption: "HOT/WARM/COLD paths + Tech Support tickets" },
     ],
   },
 ];
