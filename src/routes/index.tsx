@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import robbPortrait from "@/assets/robb-portrait.png.asset.json";
 import n8n2 from "@/assets/n8n-2.png.asset.json";
 import n8n3 from "@/assets/n8n-3.png.asset.json";
@@ -17,8 +17,10 @@ import {
   FileCode,
   Link2,
   Mail,
+  Maximize2,
   Menu,
   Phone,
+  PictureInPicture,
   Slack,
   Table,
   Trello,
@@ -77,9 +79,24 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   },
 ];
 
-function PortfolioCard({ item, aspect = "16/9" }: { item: PortfolioMedia; aspect?: string }) {
+function PortfolioCard({
+  item,
+  aspect = "16/9",
+  onClick,
+}: {
+  item: PortfolioMedia;
+  aspect?: string;
+  onClick?: () => void;
+}) {
+  const hasMedia = Boolean(item.src);
+
   return (
-    <figure className="glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background">
+    <figure
+      onClick={onClick}
+      className={`glow-hover group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-background ${
+        hasMedia ? "cursor-pointer" : ""
+      }`}
+    >
       <div className="w-full overflow-hidden bg-gradient-to-br from-accent/10 via-card to-background" style={{ aspectRatio: aspect }}>
         {item.type === "image" ? (
           item.src ? (
@@ -108,6 +125,15 @@ function PortfolioCard({ item, aspect = "16/9" }: { item: PortfolioMedia; aspect
           </div>
         )}
       </div>
+
+      {hasMedia && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30">
+            <Maximize2 size={22} />
+          </div>
+        </div>
+      )}
+
       <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-background/95 via-background/70 to-transparent px-5 py-4">
         <div>
           <p className="text-sm font-medium text-foreground">{item.title}</p>
@@ -156,6 +182,8 @@ const experiences = [
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeMedia, setActiveMedia] = useState<PortfolioMedia | null>(null);
+
 
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -172,6 +200,14 @@ function Index() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setActiveMedia(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
@@ -272,8 +308,18 @@ function Index() {
             </div>
 
             <div className="flex justify-center lg:justify-center lg:pl-8">
-              <div className="relative">
-                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+              <div
+                className="group relative cursor-pointer"
+                onClick={() =>
+                  setActiveMedia({
+                    type: "image",
+                    src: robbPortrait.url,
+                    title: "Robb Andrei Belen",
+                    caption: "AI Automation Specialist",
+                  })
+                }
+              >
+                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] transition-transform duration-300 group-hover:scale-[1.02] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
                   <img
                     src={robbPortrait.url}
                     alt="Robb Andrei Belen"
@@ -281,6 +327,11 @@ function Index() {
                   />
                 </div>
                 <span className="absolute bottom-4 right-4 h-5 w-5 rounded-full border-2 border-background bg-accent" />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full bg-background/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30">
+                    <Maximize2 size={22} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -377,7 +428,11 @@ function Index() {
 
                   <div className="grid gap-6 sm:grid-cols-2">
                     {group.items.map((item, iIdx) => (
-                      <PortfolioCard key={iIdx} item={item} />
+                      <PortfolioCard
+                        key={iIdx}
+                        item={item}
+                        onClick={() => item.src && setActiveMedia(item)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -500,6 +555,93 @@ function Index() {
           </div>
         </div>
       </footer>
+
+      <Lightbox media={activeMedia} onClose={() => setActiveMedia(null)} />
+    </div>
+  );
+}
+
+function Lightbox({
+  media,
+  onClose,
+}: {
+  media: PortfolioMedia | null;
+  onClose: () => void;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  if (!media || !media.src) return null;
+
+  async function togglePip() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    try {
+      if ((document as any).pictureInPictureElement) {
+        await (document as any).exitPictureInPicture?.();
+      } else {
+        await (video as any).requestPictureInPicture?.();
+      }
+    } catch {
+      // PiP not supported or blocked
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4 backdrop-blur-md"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={media.title}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground"
+        aria-label="Close"
+      >
+        <X size={22} />
+      </button>
+
+      <div
+        className="relative w-full max-w-5xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-2xl">
+          {media.type === "image" ? (
+            <img
+              src={media.src}
+              alt={media.title}
+              className="max-h-[80vh] w-full object-contain"
+            />
+          ) : (
+            <div className="relative">
+              <video
+                ref={videoRef}
+                src={media.src}
+                controls
+                autoPlay
+                className="max-h-[80vh] w-full object-contain"
+              />
+              <button
+                type="button"
+                onClick={togglePip}
+                className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-background/80 text-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                aria-label="Toggle picture in picture"
+                title="Toggle picture in picture"
+              >
+                <PictureInPicture size={18} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 text-center">
+          <p className="text-lg font-semibold text-foreground">{media.title}</p>
+          <p className="text-sm text-muted-foreground">{media.caption}</p>
+        </div>
+      </div>
     </div>
   );
 }
