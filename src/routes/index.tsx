@@ -71,8 +71,8 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   {
     label: "Zapier",
     items: [
-      { type: "image", src: null, title: "Zapier zap 01", caption: "Coming soon" },
-      { type: "image", src: null, title: "Zapier zap 02", caption: "Coming soon" },
+      { type: "image", src: zapier9.url, title: "AI Lead Fit Routing (High/Medium/Low)", caption: "Google Forms → AI scoring → Zoho CRM & Slack" },
+      { type: "image", src: zapier8.url, title: "Lead Qualification with Error Handling", caption: "HOT/WARM/COLD paths + Tech Support tickets" },
     ],
   },
 ];
