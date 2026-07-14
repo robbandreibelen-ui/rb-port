@@ -413,7 +413,11 @@ function Index() {
 
                   <div className="grid gap-6 sm:grid-cols-2">
                     {group.items.map((item, iIdx) => (
-                      <PortfolioCard key={iIdx} item={item} />
+                      <PortfolioCard
+                        key={iIdx}
+                        item={item}
+                        onClick={() => item.src && setActiveMedia(item)}
+                      />
                     ))}
                   </div>
                 </div>
