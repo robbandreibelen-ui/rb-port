@@ -274,32 +274,32 @@ function Index() {
 
       <main>
         {/* Hero / Header Section */}
-        <section className="section-padding container-tight flex min-h-[90vh] flex-col justify-center pt-32">
-          <div className="reveal grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <section className="container-tight flex flex-col justify-center py-16 pt-28 lg:py-20 lg:pt-32">
+          <div className="reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <p className="mb-4 text-sm font-medium uppercase tracking-widest text-accent">
+              <p className="mb-3 text-sm font-medium uppercase tracking-widest text-accent">
                 AI Automation Specialist
               </p>
-              <h1 className="text-5xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 <span className="whitespace-nowrap">
                   Robb Andrei <span className="text-accent">Belen</span>
                 </span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-warm-muted lg:mx-0">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-warm-muted lg:mx-0">
                 An Efficiently Lazy Developer that will wipe out busywork so you can{" "}
                 <span className="font-semibold text-foreground">focus on what matters.</span>
               </p>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <a
                   href="#contact"
-                  className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+                  className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
                 >
                   <Mail size={18} />
                   Contact me
                 </a>
                 <a
                   href="#about"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   Learn more
                   <ArrowDown size={18} />
@@ -307,7 +307,7 @@ function Index() {
               </div>
             </div>
 
-            <div className="flex justify-center lg:justify-center lg:pl-8">
+            <div className="flex justify-center lg:justify-center lg:pl-6">
               <div
                 className="group relative cursor-pointer"
                 onClick={() =>
@@ -319,14 +319,14 @@ function Index() {
                   })
                 }
               >
-                <div className="h-64 w-64 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_60px_-12px_oklch(0.62_0.13_150/0.45)] transition-transform duration-300 group-hover:scale-[1.02] sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+                <div className="h-56 w-56 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_50px_-12px_oklch(0.62_0.13_150/0.45)] transition-transform duration-300 group-hover:scale-[1.02] sm:h-72 sm:w-72 lg:h-80 lg:w-80">
                   <img
                     src={robbPortrait.url}
                     alt="Robb Andrei Belen"
                     className="h-full w-full rounded-full object-cover"
                   />
                 </div>
-                <span className="absolute bottom-4 right-4 h-5 w-5 rounded-full border-2 border-background bg-accent" />
+                <span className="absolute bottom-3 right-3 h-5 w-5 rounded-full border-2 border-background bg-accent" />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full bg-background/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-accent/30">
                     <Maximize2 size={22} />
