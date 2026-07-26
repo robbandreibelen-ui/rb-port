@@ -21,9 +21,8 @@ import {
   Menu,
   Phone,
   PictureInPicture,
-  Slack,
-  Table,
-  Trello,
+  Sparkles,
+  Users,
   Workflow,
   X,
 } from "lucide-react";
@@ -152,9 +151,9 @@ const techItems = [
   { name: "JavaScript", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
   { name: "Integration & APIs", renderIcon: () => <Link2 size={26} strokeWidth={1.5} /> },
   { name: "HubSpot & Zoho", renderIcon: () => <Database size={26} strokeWidth={1.5} /> },
-  { name: "Google Sheets", renderIcon: () => <Table size={26} strokeWidth={1.5} /> },
-  { name: "Slack", renderIcon: () => <Slack size={26} strokeWidth={1.5} /> },
-  { name: "Trello", renderIcon: () => <Trello size={26} strokeWidth={1.5} /> },
+  { name: "Lead Handling", renderIcon: () => <Users size={26} strokeWidth={1.5} /> },
+  { name: "Prompt Design", renderIcon: () => <Sparkles size={26} strokeWidth={1.5} /> },
+  { name: "Workflow Automation", renderIcon: () => <Workflow size={26} strokeWidth={1.5} /> },
 ];
 
 const experiences = [
