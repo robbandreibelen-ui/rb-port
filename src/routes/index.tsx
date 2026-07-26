@@ -148,7 +148,7 @@ const techItems = [
   { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
   { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
   { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
-  { name: "JavaScript", renderIcon: () => <FileCode size={26} strokeWidth={1.5} /> },
+  { name: "LLM Tools (Claude, OpenAI, Gemini)", renderIcon: () => <Bot size={26} strokeWidth={1.5} /> },
   { name: "Integration & APIs", renderIcon: () => <Link2 size={26} strokeWidth={1.5} /> },
   { name: "HubSpot & Zoho", renderIcon: () => <Database size={26} strokeWidth={1.5} /> },
   { name: "Lead Handling", renderIcon: () => <Users size={26} strokeWidth={1.5} /> },
