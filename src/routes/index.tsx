@@ -31,9 +31,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Robb Andrei Belen — AI Automation Specialist" },
-      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, JavaScript, and workflow automation." },
+      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
       { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
-      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, JavaScript, and workflow automation." },
+      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
     ],
   }),
   component: Index,
