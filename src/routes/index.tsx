@@ -342,7 +342,7 @@ function Index() {
             <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
               <div>
                 <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  About
+                  About Me
                 </h2>
                 <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
               </div>
