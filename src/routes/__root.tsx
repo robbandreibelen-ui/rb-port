@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { name: "description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { title: "Robb Andrei Belen — AI Automation Specialist" },
+      { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
       { name: "author", content: "Robb Andrei L. Belen" },
-      { property: "og:title", content: "Robb Andrei L. Belen — AI Automation Specialist" },
-      { property: "og:description", content: "Portfolio of Robb Andrei L. Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, Java, and workflow automation." },
+      { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
+      { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@RobbAndreiBelen" },
+      { name: "twitter:title", content: "Robb Andrei Belen — AI Automation Specialist" },
+      { name: "twitter:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d62eb0f0-ad9e-4f10-a2f5-61dcffa28a73" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d62eb0f0-ad9e-4f10-a2f5-61dcffa28a73" },
     ],
     links: [
       {
