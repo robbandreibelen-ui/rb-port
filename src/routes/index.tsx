@@ -15,7 +15,6 @@ import {
   ArrowDown,
   Bot,
   Database,
-  FileCode,
   Link2,
   Mail,
   Maximize2,
