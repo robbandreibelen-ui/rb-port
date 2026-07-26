@@ -357,7 +357,7 @@ function Index() {
                 </p>
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   When I am not busy, you can usually find me listening to classic hip-hop, or even reading certain types of comedy mangas like{" "}
-                  <span className="text-foreground">Grand Blue Dreaming</span>. I want to remove unnecessary steps to filter data into clean systems, so let us team up and automate your workload!
+                  <span className="text-foreground">Grand Blue Dreaming</span>. I want to help you help youself by removing remove unnecessary steps, so let us team up and automate your workload!
                 </p>
               </div>
             </div>
