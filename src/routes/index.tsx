@@ -13,6 +13,7 @@ import zapier9 from "@/assets/zapier-9.png.asset.json";
 
 import {
   ArrowDown,
+  Bot,
   Database,
   FileCode,
   Link2,
