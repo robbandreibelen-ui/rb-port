@@ -22,8 +22,10 @@ import {
   Phone,
   PictureInPicture,
   Slack,
+  Sparkles,
   Table,
   Trello,
+  Users,
   Workflow,
   X,
 } from "lucide-react";
