@@ -285,7 +285,7 @@ function Index() {
                 </span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-warm-muted lg:mx-0">
-                I build custom AI workflows that eliminate manual tasks to <span className="font-medium text-accent">save</span> your team <span className="font-medium text-accent">hours every week.</span>
+                I build custom AI workflows that eliminate manual tasks to <span className="font-medium text-white">save</span> your team <span className="font-medium text-white">hours every week.</span>
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <a
