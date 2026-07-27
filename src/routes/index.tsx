@@ -19,7 +19,6 @@ import {
   Mail,
   Maximize2,
   Menu,
-  Phone,
   PictureInPicture,
   Sparkles,
   Users,
