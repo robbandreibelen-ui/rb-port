@@ -19,7 +19,6 @@ import {
   Mail,
   Maximize2,
   Menu,
-  Phone,
   PictureInPicture,
   Sparkles,
   Users,
@@ -507,10 +506,10 @@ function Index() {
               Have a workflow to automate or a project in mind? Reach out directly — I’ll respond as soon as possible.
             </p>
 
-            <div className="mx-auto mt-10 flex max-w-2xl flex-col items-stretch justify-center gap-5 sm:flex-row">
+            <div className="mx-auto mt-10 flex max-w-md flex-col items-stretch justify-center gap-5">
               <a
                 href="mailto:robbandrei.belen@gmail.com"
-                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
+                className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
               >
                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
                   <Mail size={24} />
@@ -518,18 +517,6 @@ function Index() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-muted-foreground">Email</p>
                   <p className="truncate text-lg font-semibold text-foreground">robbandrei.belen@gmail.com</p>
-                </div>
-              </a>
-              <a
-                href="tel:+6339638354144"
-                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
-              >
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
-                  <Phone size={24} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-muted-foreground">Phone</p>
-                  <p className="truncate text-lg font-semibold text-foreground">(63) 396-8354-1444</p>
                 </div>
               </a>
             </div>
@@ -546,9 +533,6 @@ function Index() {
           <div className="flex items-center gap-6">
             <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Email
-            </a>
-            <a href="tel:+6339638354144" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Phone
             </a>
           </div>
         </div>
