@@ -535,9 +535,6 @@ function Index() {
             <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Email
             </a>
-            <a href="tel:+6339638354144" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Phone
-            </a>
           </div>
         </div>
       </footer>
