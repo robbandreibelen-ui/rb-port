@@ -520,18 +520,6 @@ function Index() {
                   <p className="truncate text-lg font-semibold text-foreground">robbandrei.belen@gmail.com</p>
                 </div>
               </a>
-              <a
-                href="tel:+6339638354144"
-                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
-              >
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
-                  <Phone size={24} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-muted-foreground">Phone</p>
-                  <p className="truncate text-lg font-semibold text-foreground">(63) 396-8354-1444</p>
-                </div>
-              </a>
             </div>
           </div>
         </section>
