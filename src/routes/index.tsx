@@ -506,10 +506,10 @@ function Index() {
               Have a workflow to automate or a project in mind? Reach out directly — I’ll respond as soon as possible.
             </p>
 
-            <div className="mx-auto mt-10 flex max-w-2xl flex-col items-stretch justify-center gap-5 sm:flex-row">
+            <div className="mx-auto mt-10 flex max-w-md flex-col items-stretch justify-center gap-5">
               <a
                 href="mailto:robbandrei.belen@gmail.com"
-                className="group flex flex-1 items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
+                className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
               >
                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
                   <Mail size={24} />
