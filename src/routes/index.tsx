@@ -528,9 +528,9 @@ function Index() {
             © {new Date().getFullYear()} Robb Andrei Belen. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <a href="mailto:robbandrei.belen@gmail.com" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Email
-            </a>
+            <span className="text-sm text-muted-foreground">
+              robbandrei.belen@gmail.com
+            </span>
           </div>
         </div>
       </footer>
