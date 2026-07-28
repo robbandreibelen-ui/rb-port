@@ -507,10 +507,7 @@ function Index() {
             </p>
 
             <div className="mx-auto mt-10 flex max-w-md flex-col items-stretch justify-center gap-5">
-              <a
-                href="mailto:robbandrei.belen@gmail.com"
-                className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left transition-all hover:border-accent/40 hover:bg-accent/[0.03]"
-              >
+              <div className="group flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6 text-left">
                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/20">
                   <Mail size={24} />
                 </div>
@@ -518,7 +515,7 @@ function Index() {
                   <p className="text-sm font-medium text-muted-foreground">Email</p>
                   <p className="truncate text-lg font-semibold text-foreground">robbandrei.belen@gmail.com</p>
                 </div>
-              </a>
+              </div>
             </div>
           </div>
         </section>
