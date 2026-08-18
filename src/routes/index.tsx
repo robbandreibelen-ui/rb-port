@@ -411,7 +411,7 @@ function Index() {
                 Portfolio
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                A growing collection of automations, builds, and projects I've shipped.
+                A growing collection of automations, builds, and projects I've created.
               </p>
             </div>
 
