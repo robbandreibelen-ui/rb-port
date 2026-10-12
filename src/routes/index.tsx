@@ -353,8 +353,7 @@ function Index() {
                   to kill boring, repetitive tasks and build highly efficient AI workflows.
                 </p>
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  When I am not busy, you can usually find me listening to classic hip-hop, or even reading certain types of comedy mangas like{" "}
-                  <span className="text-foreground">Grand Blue Dreaming</span>. I want to help you help yourself by removing unnecessary steps, so let us team up and automate your workload!
+                  When I am not busy, you can usually find me listening to classic hip-hop and j-pop while practicing certain skills that would help my craft. I want to help you help yourself by removing unnecessary steps, so let us team up and automate your workload!
                 </p>
               </div>
             </div>
