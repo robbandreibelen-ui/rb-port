@@ -19,12 +19,14 @@ import {
   Mail,
   Maximize2,
   Menu,
+  Play,
   PictureInPicture,
   Sparkles,
   Users,
   Workflow,
   X,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,6 +78,49 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
     ],
   },
 ];
+
+const featuredWorkflows = [
+  {
+    title: "Workflow title coming soon",
+    description: "Business problem and solution details will be added when provided.",
+    tools: "Tools and technologies to be provided.",
+    loomUrl: null,
+  },
+  {
+    title: "Workflow title coming soon",
+    description: "Business problem and solution details will be added when provided.",
+    tools: "Tools and technologies to be provided.",
+    loomUrl: null,
+  },
+  {
+    title: "Workflow title coming soon",
+    description: "Business problem and solution details will be added when provided.",
+    tools: "Tools and technologies to be provided.",
+    loomUrl: null,
+  },
+  {
+    title: "Workflow title coming soon",
+    description: "Business problem and solution details will be added when provided.",
+    tools: "Tools and technologies to be provided.",
+    loomUrl: null,
+  },
+];
+
+function toLoomEmbedUrl(loomUrl: string | null) {
+  if (!loomUrl) return null;
+
+  try {
+    const parsedUrl = new URL(loomUrl);
+    if (parsedUrl.protocol !== "https:" || parsedUrl.hostname !== "www.loom.com") {
+      return null;
+    }
+
+    const videoId = parsedUrl.pathname.match(/^\/(?:share|embed)\/([\w-]+)/)?.[1];
+    return videoId ? `https://www.loom.com/embed/${videoId}` : null;
+  } catch {
+    return null;
+  }
+}
 
 function PortfolioCard({
   item,
@@ -181,6 +226,7 @@ const experiences = [
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMedia, setActiveMedia] = useState<PortfolioMedia | null>(null);
+  const [activeDemo, setActiveDemo] = useState<(typeof featuredWorkflows)[number] | null>(null);
 
 
   useEffect(() => {
@@ -202,7 +248,10 @@ function Index() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setActiveMedia(null);
+      if (e.key === "Escape") {
+        setActiveMedia(null);
+        setActiveDemo(null);
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -414,7 +463,54 @@ function Index() {
               </p>
             </div>
 
+            <section aria-labelledby="featured-automations-heading" className="mb-16">
+              <h3
+                id="featured-automations-heading"
+                className="mb-6 text-2xl font-semibold tracking-tight text-foreground"
+              >
+                Featured Automations
+              </h3>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {featuredWorkflows.map((workflow, index) => {
+                  const embedUrl = toLoomEmbedUrl(workflow.loomUrl);
+
+                  return (
+                    <article
+                      key={index}
+                      className="flex min-h-64 flex-col border-t border-border/60 py-6"
+                    >
+                      <p className="text-xs font-medium uppercase tracking-widest text-accent">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h4 className="mt-3 text-xl font-semibold text-foreground">
+                        {workflow.title}
+                      </h4>
+                      <p className="mt-3 leading-relaxed text-muted-foreground">
+                        {workflow.description}
+                      </p>
+                      <p className="mt-3 text-sm text-warm-muted">{workflow.tools}</p>
+                      <div className="mt-auto pt-6">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={!embedUrl}
+                          onClick={() => setActiveDemo(workflow)}
+                          aria-label={`Watch Demo: ${workflow.title}`}
+                        >
+                          <Play />
+                          Watch Demo
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+
             <div className="space-y-16">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground">
+                More Automation Projects
+              </h3>
               {portfolioGroups.map((group, gIdx) => (
                 <div key={gIdx} className="reveal">
                   <h3 className="mb-6 inline-flex items-center gap-3 text-2xl font-semibold tracking-tight text-foreground">
@@ -535,6 +631,58 @@ function Index() {
       </footer>
 
       <Lightbox media={activeMedia} onClose={() => setActiveMedia(null)} />
+      <LoomDemoModal demo={activeDemo} onClose={() => setActiveDemo(null)} />
+    </div>
+  );
+}
+
+function LoomDemoModal({
+  demo,
+  onClose,
+}: {
+  demo: (typeof featuredWorkflows)[number] | null;
+  onClose: () => void;
+}) {
+  const embedUrl = toLoomEmbedUrl(demo?.loomUrl ?? null);
+  if (!demo || !embedUrl) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[110] flex items-center justify-center bg-background/95 p-4 backdrop-blur-md"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Demo: ${demo.title}`}
+    >
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={onClose}
+        className="absolute right-4 top-4 h-11 w-11 rounded-full bg-card text-foreground hover:bg-accent hover:text-accent-foreground"
+        aria-label="Close demo"
+      >
+        <X />
+      </Button>
+      <div
+        className="w-full max-w-5xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+          <div className="aspect-video">
+            <iframe
+              src={embedUrl}
+              title={`Loom demo: ${demo.title}`}
+              className="h-full w-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+        <p className="mt-4 text-center text-lg font-semibold text-foreground">
+          {demo.title}
+        </p>
+      </div>
     </div>
   );
 }
