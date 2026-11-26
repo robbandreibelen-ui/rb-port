@@ -81,10 +81,10 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
 
 const featuredWorkflows = [
   {
-    title: "Workflow title coming soon",
-    description: "Business problem and solution details will be added when provided.",
-    tools: "Tools and technologies to be provided.",
-    loomUrl: null,
+    title: "Speed-to-Lead Follow-Up (Prototype)",
+    description: "For businesses with incoming leads that can go unanswered. This workflow flags repeat submissions. When no reply is detected, it sends a follow-up email, alerts a human, and marks the lead as escalated. Demo with sample data; not ready for live leads.",
+    tools: "n8n (Docker) · JavaScript · Webhooks · Google Sheets · Gmail · Discord",
+    loomUrl: "https://www.loom.com/share/2979aa4467974571ab213bea739330bf",
   },
   {
     title: "Workflow title coming soon",
@@ -490,16 +490,30 @@ function Index() {
                       </p>
                       <p className="mt-3 text-sm text-warm-muted">{workflow.tools}</p>
                       <div className="mt-auto pt-6">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={!embedUrl}
-                          onClick={() => setActiveDemo(workflow)}
-                          aria-label={`Watch Demo: ${workflow.title}`}
-                        >
-                          <Play />
-                          Watch Demo
-                        </Button>
+                        {index === 0 && workflow.loomUrl ? (
+                          <Button asChild variant="outline">
+                            <a
+                              href={workflow.loomUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Watch Demo: ${workflow.title}`}
+                            >
+                              <Play />
+                              Watch Demo
+                            </a>
+                          </Button>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            disabled={!embedUrl}
+                            onClick={() => setActiveDemo(workflow)}
+                            aria-label={`Watch Demo: ${workflow.title}`}
+                          >
+                            <Play />
+                            Watch Demo
+                          </Button>
+                        )}
                       </div>
                     </article>
                   );
