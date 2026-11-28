@@ -93,10 +93,10 @@ const featuredWorkflows = [
     loomUrl: "https://www.loom.com/share/24e5d1a56e0c414b961795b828e3fa51",
   },
   {
-    title: "Workflow title coming soon",
-    description: "Business problem and solution details will be added when provided.",
-    tools: "Tools and technologies to be provided.",
-    loomUrl: null,
+    title: "GHL Stale-Lead Watchdog",
+    description: "Open opportunities can go unnoticed when leads sit too long without follow-up. This workflow checks GoHighLevel opportunities daily, flags inactive leads, tracks alerts already sent, and sends an organized Discord report so the team knows what needs attention.",
+    tools: "n8n · GoHighLevel · Google Sheets · Discord",
+    loomUrl: "https://www.loom.com/share/6257dbde0cae4d799b34deb3ff551d31",
   },
   {
     title: "Workflow title coming soon",
@@ -490,7 +490,7 @@ function Index() {
                       </p>
                       <p className="mt-3 text-sm text-warm-muted">{workflow.tools}</p>
                       <div className="mt-auto pt-6">
-                        {index <= 1 && workflow.loomUrl ? (
+                        {index <= 2 && workflow.loomUrl ? (
                           <Button asChild variant="outline">
                             <a
                               href={workflow.loomUrl}
