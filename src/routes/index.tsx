@@ -490,18 +490,17 @@ function Index() {
                       </p>
                       <p className="mt-3 text-sm text-warm-muted">{workflow.tools}</p>
                       <div className="mt-auto pt-6">
-                        {index <= 2 && workflow.loomUrl ? (
-                          <Button asChild variant="outline">
-                            <a
-                              href={workflow.loomUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Watch Demo: ${workflow.title}`}
-                            >
-                              <Play />
-                              Watch Demo
-                            </a>
-                          </Button>
+                        {index <= 2 && embedUrl ? (
+                          <div className="aspect-video w-full overflow-hidden border border-border/60 bg-card">
+                            <iframe
+                              src={embedUrl}
+                              title={`Loom demo for ${workflow.title}`}
+                              className="h-full w-full"
+                              loading="lazy"
+                              allow="encrypted-media; fullscreen; picture-in-picture"
+                              allowFullScreen
+                            />
+                          </div>
                         ) : (
                           <Button
                             type="button"
