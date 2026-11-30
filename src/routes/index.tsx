@@ -35,6 +35,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
       { property: "og:title", content: "Robb Andrei Belen — AI Automation Specialist" },
       { property: "og:description", content: "Portfolio of Robb Andrei Belen, an AI Automation Specialist experienced with Make.com, Zapier, n8n, and LLM tools like Claude, OpenAI, and Gemini." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
@@ -99,10 +101,10 @@ const featuredWorkflows = [
     loomUrl: "https://www.loom.com/share/6257dbde0cae4d799b34deb3ff551d31",
   },
   {
-    title: "Workflow title coming soon",
-    description: "Business problem and solution details will be added when provided.",
-    tools: "Tools and technologies to be provided.",
-    loomUrl: null,
+    title: "HubSpot Lead Deduplication Router",
+    description: "Duplicate leads clutter the CRM and slow down follow-up. This workflow receives new leads from any form or ad, cleans and validates the data, and checks HubSpot by email. New leads are created as contacts, and returning leads are updated without overwriting existing details. Rejected leads and every outcome are reported to Discord so the team always knows what happened.",
+    tools: "n8n · HubSpot · Discord",
+    loomUrl: "https://www.loom.com/embed/7b459bcf3851434a8718cdbe982ba579",
   },
 ];
 
@@ -490,7 +492,7 @@ function Index() {
                       </p>
                       <p className="mt-3 text-sm text-warm-muted">{workflow.tools}</p>
                       <div className="mt-auto pt-6">
-                        {index <= 2 && embedUrl ? (
+                        {embedUrl ? (
                           <div className="aspect-video w-full overflow-hidden border border-border/60 bg-card">
                             <iframe
                               src={embedUrl}
