@@ -14,17 +14,24 @@ import zapier9 from "@/assets/zapier-9.png.asset.json";
 import {
   ArrowDown,
   Bot,
+  Building2,
+  Code2,
+  ContactRound,
   Database,
+  FileSpreadsheet,
+  GitBranch,
   Link2,
   Mail,
   Maximize2,
   Menu,
+  MessageCircle,
   Play,
   PictureInPicture,
+  ShieldAlert,
   Sparkles,
-  Users,
-  Workflow,
+  UsersRound,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -190,16 +197,52 @@ function PortfolioCard({
   );
 }
 
-const techItems = [
-  { name: "Make.com", featured: true, renderIcon: () => <span className="text-lg font-semibold">Mk</span> },
-  { name: "Zapier", featured: true, renderIcon: () => <span className="text-lg font-semibold">Zr</span> },
-  { name: "n8n", featured: true, renderIcon: () => <span className="text-lg font-semibold">n8</span> },
-  { name: "LLM Tools (Claude, OpenAI, Gemini)", renderIcon: () => <Bot size={26} strokeWidth={1.5} /> },
-  { name: "Integration & APIs", renderIcon: () => <Link2 size={26} strokeWidth={1.5} /> },
-  { name: "HubSpot & Zoho", renderIcon: () => <Database size={26} strokeWidth={1.5} /> },
-  { name: "Lead Handling", renderIcon: () => <Users size={26} strokeWidth={1.5} /> },
-  { name: "Prompt Design", renderIcon: () => <Sparkles size={26} strokeWidth={1.5} /> },
-  { name: "Workflow Automation", renderIcon: () => <Workflow size={26} strokeWidth={1.5} /> },
+const techGroups: {
+  label: string;
+  featured?: boolean;
+  items: { name: string; icon?: LucideIcon; badge?: string; tag?: string }[];
+}[] = [
+  {
+    label: "Automation Platforms",
+    featured: true,
+    items: [
+      { name: "n8n", badge: "n8", tag: "Primary platform" },
+      { name: "Make.com", badge: "Mk" },
+      { name: "Zapier", badge: "Zr" },
+    ],
+  },
+  {
+    label: "CRM & Lead Management",
+    items: [
+      { name: "HubSpot", icon: UsersRound },
+      { name: "GoHighLevel", icon: ContactRound },
+      { name: "Zoho", icon: Building2 },
+    ],
+  },
+  {
+    label: "Data & Communication",
+    items: [
+      { name: "Google Sheets", icon: FileSpreadsheet },
+      { name: "Gmail", icon: Mail },
+      { name: "Discord Alerts", icon: MessageCircle },
+    ],
+  },
+  {
+    label: "Logic & Integration",
+    items: [
+      { name: "APIs & Webhooks", icon: Link2 },
+      { name: "JavaScript (Code Nodes)", icon: Code2 },
+      { name: "Error Handling & Retries", icon: ShieldAlert },
+    ],
+  },
+  {
+    label: "AI & Process",
+    items: [
+      { name: "LLM Tools (Claude, OpenAI, Gemini)", icon: Bot },
+      { name: "Prompt Design", icon: Sparkles },
+      { name: "Lead Handling & Routing", icon: GitBranch },
+    ],
+  },
 ];
 
 const experiences = [
@@ -411,7 +454,7 @@ function Index() {
           </div>
         </section>
 
-        {/* Tech Stack Grid */}
+        {/* Tech Stack */}
         <section id="tech" className="section-padding">
           <div className="container-tight">
             <div className="mb-12 max-w-2xl">
@@ -420,31 +463,53 @@ function Index() {
                 Tech Stack
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                The platforms and languages I use to design, build, and maintain automation workflows.
+                The platforms and tools I use to design, build, and maintain lead automation workflows.
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {techItems.map((item) => (
-                <div
-                  key={item.name}
-                  className={`reveal glow-hover group flex items-center gap-5 rounded-2xl border p-6 transition-colors ${
-                    item.featured
-                      ? "border-accent/40 bg-accent/[0.03] hover:border-accent/60"
-                      : "border-border/60 bg-card hover:border-accent/40"
-                  }`}
-                >
-                  <div
-                    className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl ${
-                      item.featured
-                        ? "bg-accent text-accent-foreground"
-                        : "bg-accent-teal-subtle text-accent"
-                    }`}
-                  >
-                    {item.renderIcon()}
-                  </div>
-                  <div>
-                    <p className="text-lg font-medium text-foreground">{item.name}</p>
+            <div className="space-y-10">
+              {techGroups.map((group) => (
+                <div key={group.label}>
+                  <h3 className="mb-4 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                    {group.label}
+                  </h3>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+
+                      return (
+                        <article
+                          key={item.name}
+                          className={`reveal glow-hover group flex min-h-24 items-center gap-5 rounded-2xl border transition-colors ${
+                            group.featured
+                              ? "min-h-32 border-accent/60 bg-accent/[0.04] p-7 shadow-md shadow-accent/10 hover:border-accent"
+                              : "border-border/60 bg-card p-5 hover:border-accent/50"
+                          }`}
+                        >
+                          <div
+                            className={`grid shrink-0 place-items-center rounded-xl ${
+                              group.featured
+                                ? "h-16 w-16 bg-accent text-accent-foreground"
+                                : "h-12 w-12 bg-accent-teal-subtle text-accent"
+                            }`}
+                          >
+                            {item.badge ? (
+                              <span className="text-xl font-semibold">{item.badge}</span>
+                            ) : Icon ? (
+                              <Icon size={24} strokeWidth={1.6} />
+                            ) : null}
+                          </div>
+                          <div className="min-w-0">
+                            <p className={`${group.featured ? "text-lg" : "text-base"} font-medium text-foreground`}>
+                              {item.name}
+                            </p>
+                            {item.tag && (
+                              <p className="mt-1 text-xs font-medium text-accent">{item.tag}</p>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 </div>
               ))}
