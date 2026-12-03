@@ -7,6 +7,7 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
+    basepath: "/rb-port",
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,

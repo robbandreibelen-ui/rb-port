@@ -13,4 +13,5 @@ export default defineConfig({
       crawlLinks: true,
     },
   },
+  nitro: { preset: "static" },
 });
