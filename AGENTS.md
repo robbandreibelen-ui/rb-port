@@ -11,4 +11,4 @@
 
 <!-- LOVABLE:END -->
 
-- GitHub Pages output is statically prerendered to `.output/public`; keep `/rb-port/` as the Vite base and `/rb-port` as the router basepath because Pages serves this site beneath a repository subpath.
+- GitHub Pages output is generated in `dist/client`; keep `/rb-port/` as the Vite base and `/rb-port` as the router basepath because Pages serves this site beneath a repository subpath.
