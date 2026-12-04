@@ -28,10 +28,55 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Verify and locate static site output
+        id: static-output
+        shell: bash
+        run: |
+          mapfile -t index_files < <(find . -maxdepth 3 -type f -name "index.html" -not -path "./node_modules/*" -not -path "./index.html" -print | sort)
+
+          echo "Built index.html files:"
+          if ((${#index_files[@]} == 0)); then
+            echo "::error::npm run build completed without producing a built index.html. Check the TanStack prerender configuration and build output above."
+            exit 1
+          fi
+
+          printf '  %s\n' "${index_files[@]}"
+
+          # Prefer the normal Vite client output, then Nitro's public output, while
+          # accepting the actual output location reported by a fresh CI build.
+          static_dir=""
+          for candidate in dist/client .output/public dist build; do
+            if [[ -f "$candidate/index.html" ]]; then
+              static_dir="$candidate"
+              break
+            fi
+          done
+
+          if [[ -z "$static_dir" ]]; then
+            static_dir="${index_files[0]%/index.html}"
+            static_dir="${static_dir#./}"
+          fi
+
+          if [[ ! -f "$static_dir/index.html" ]]; then
+            echo "::error::Could not locate the static output directory containing index.html."
+            exit 1
+          fi
+
+          if [[ ! -d "$static_dir/assets" ]]; then
+            echo "::error::Found $static_dir/index.html, but the expected assets/ directory is missing."
+            exit 1
+          fi
+
+          echo "Static site output directory: $static_dir"
+          ls -lah "$static_dir"
+          echo "Built assets:"
+          find "$static_dir/assets" -maxdepth 1 -type f -print | sort
+          echo "path=./$static_dir" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist/client
+          path: ${{ steps.static-output.outputs.path }}
 
   deploy:
     environment:
