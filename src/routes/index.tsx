@@ -1,16 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 // Keep media paths local so they work on GitHub Pages as well as locally.
-const publicAsset = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
-const robbPortrait = publicAsset("robb-portrait-placeholder.svg");
-const n8n2 = publicAsset("n8n-2-placeholder.svg");
-const n8n3 = publicAsset("n8n-3-placeholder.svg");
-const n8n4 = publicAsset("n8n-4-placeholder.svg");
-const n8n5 = publicAsset("n8n-5-placeholder.svg");
-const make6 = publicAsset("make-6-placeholder.svg");
-const make7 = publicAsset("make-7-placeholder.svg");
-const zapier8 = publicAsset("zapier-8-placeholder.svg");
-const zapier9 = publicAsset("zapier-9-placeholder.svg");
+import robbPortrait from "@/assets/robb-portrait.png";
+
+import n8n2 from "@/assets/n8n-2.png";
+import n8n3 from "@/assets/n8n-3.png";
+import n8n4 from "@/assets/n8n-4.png";
+import n8n5 from "@/assets/n8n-5.png";
+
+import make6 from "@/assets/make-6.png";
+import make7 from "@/assets/make-7.png";
+import makeVideo from "@/assets/lead-fit-scoring-crm-routing.mp4";
+
+import zapier8 from "@/assets/zapier-8.png";
+import zapier9 from "@/assets/zapier-9.png";
 
 import {
   ArrowDown,
@@ -18,7 +21,6 @@ import {
   Building2,
   Code2,
   ContactRound,
-  Database,
   FileSpreadsheet,
   GitBranch,
   Link2,
@@ -77,7 +79,7 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
     items: [
       { type: "image", src: make6, title: "Lead Fit Scoring & CRM Routing", caption: "AI evaluation → High/Low fit routing" },
       { type: "image", src: make7, title: "Inbound Form → Gemini → Zoho CRM", caption: "Grading, filtering, and Slack alerts" },
-      { type: "image", src: publicAsset("make-video-placeholder.svg"), title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
+      { databasetype: "video", src: makeVideo, title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
     ],
   },
   {
