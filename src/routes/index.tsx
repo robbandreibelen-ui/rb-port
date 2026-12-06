@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import robbPortrait from "@/assets/robb-portrait.png.asset.json";
-import n8n2 from "@/assets/n8n-2.png.asset.json";
-import n8n3 from "@/assets/n8n-3.png.asset.json";
-import n8n4 from "@/assets/n8n-4.png.asset.json";
-import n8n5 from "@/assets/n8n-5.png.asset.json";
-import make6 from "@/assets/make-6.png.asset.json";
-import make7 from "@/assets/make-7.png.asset.json";
-import makeLeadFitScoringVideo from "@/assets/lead-fit-scoring-crm-routing.mp4.asset.json";
-import zapier8 from "@/assets/zapier-8.png.asset.json";
-import zapier9 from "@/assets/zapier-9.png.asset.json";
+// Keep media paths local so they work on GitHub Pages as well as locally.
+const publicAsset = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+const robbPortrait = publicAsset("robb-portrait-placeholder.svg");
+const n8n2 = publicAsset("n8n-2-placeholder.svg");
+const n8n3 = publicAsset("n8n-3-placeholder.svg");
+const n8n4 = publicAsset("n8n-4-placeholder.svg");
+const n8n5 = publicAsset("n8n-5-placeholder.svg");
+const make6 = publicAsset("make-6-placeholder.svg");
+const make7 = publicAsset("make-7-placeholder.svg");
+const zapier8 = publicAsset("zapier-8-placeholder.svg");
+const zapier9 = publicAsset("zapier-9-placeholder.svg");
 
 import {
   ArrowDown,
@@ -65,25 +66,25 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
   {
     label: "n8n",
     items: [
-      { type: "image", src: n8n2.url, title: "Inbound Lead Scoring & Zoho CRM Sync", caption: "AI intent routing to CRM + Slack" },
-      { type: "image", src: n8n3.url, title: "Weekly Competitor Price Check", caption: "Scrape, analyze, alert to Discord" },
-      { type: "image", src: n8n4.url, title: "Lead Fit Analyzer", caption: "AI classification + nurture email" },
-      { type: "image", src: n8n5.url, title: "Lead Enrichment Workflow", caption: "Apollo + Gemini tiered outreach" },
+      { type: "image", src: n8n2, title: "Inbound Lead Scoring & Zoho CRM Sync", caption: "AI intent routing to CRM + Slack" },
+      { type: "image", src: n8n3, title: "Weekly Competitor Price Check", caption: "Scrape, analyze, alert to Discord" },
+      { type: "image", src: n8n4, title: "Lead Fit Analyzer", caption: "AI classification + nurture email" },
+      { type: "image", src: n8n5, title: "Lead Enrichment Workflow", caption: "Apollo + Gemini tiered outreach" },
     ],
   },
   {
     label: "Make",
     items: [
-      { type: "image", src: make6.url, title: "Lead Fit Scoring & CRM Routing", caption: "AI evaluation → High/Low fit routing" },
-      { type: "image", src: make7.url, title: "Inbound Form → Gemini → Zoho CRM", caption: "Grading, filtering, and Slack alerts" },
-      { type: "video", src: makeLeadFitScoringVideo.url, title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
+      { type: "image", src: make6, title: "Lead Fit Scoring & CRM Routing", caption: "AI evaluation → High/Low fit routing" },
+      { type: "image", src: make7, title: "Inbound Form → Gemini → Zoho CRM", caption: "Grading, filtering, and Slack alerts" },
+      { type: "image", src: publicAsset("make-video-placeholder.svg"), title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
     ],
   },
   {
     label: "Zapier",
     items: [
-      { type: "image", src: zapier9.url, title: "AI Lead Fit Routing (High/Medium/Low)", caption: "Google Forms → AI scoring → Zoho CRM & Slack" },
-      { type: "image", src: zapier8.url, title: "Lead Qualification with Error Handling", caption: "HOT/WARM/COLD paths + Tech Support tickets" },
+      { type: "image", src: zapier9, title: "AI Lead Fit Routing (High/Medium/Low)", caption: "Google Forms → AI scoring → Zoho CRM & Slack" },
+      { type: "image", src: zapier8, title: "Lead Qualification with Error Handling", caption: "HOT/WARM/COLD paths + Tech Support tickets" },
     ],
   },
 ];
@@ -404,7 +405,7 @@ function Index() {
                 onClick={() =>
                   setActiveMedia({
                     type: "image",
-                    src: robbPortrait.url,
+                    src: robbPortrait,
                     title: "Robb Andrei Belen",
                     caption: "AI Automation Specialist",
                   })
@@ -412,7 +413,7 @@ function Index() {
               >
                 <div className="h-56 w-56 overflow-hidden rounded-full border-2 border-accent/30 p-1.5 shadow-[0_0_50px_-12px_oklch(0.62_0.13_150/0.45)] transition-transform duration-300 group-hover:scale-[1.02] sm:h-72 sm:w-72 lg:h-80 lg:w-80">
                   <img
-                    src={robbPortrait.url}
+                    src={robbPortrait}
                     alt="Robb Andrei Belen"
                     className="h-full w-full rounded-full object-cover"
                   />
