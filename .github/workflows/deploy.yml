@@ -28,8 +28,7 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Verify and locate static site output
-        id: static-output
+      - name: Verify static site output
         shell: bash
         run: |
           mapfile -t index_files < <(find . -maxdepth 3 -type f -name "index.html" -not -path "./node_modules/*" -not -path "./index.html" -print | sort)
@@ -42,23 +41,9 @@ jobs:
 
           printf '  %s\n' "${index_files[@]}"
 
-          # Prefer the normal Vite client output, then Nitro's public output, while
-          # accepting the actual output location reported by a fresh CI build.
-          static_dir=""
-          for candidate in dist/client .output/public dist build; do
-            if [[ -f "$candidate/index.html" ]]; then
-              static_dir="$candidate"
-              break
-            fi
-          done
-
-          if [[ -z "$static_dir" ]]; then
-            static_dir="${index_files[0]%/index.html}"
-            static_dir="${static_dir#./}"
-          fi
-
+          static_dir="dist/client"
           if [[ ! -f "$static_dir/index.html" ]]; then
-            echo "::error::Could not locate the static output directory containing index.html."
+            echo "::error::npm run build did not create $static_dir/index.html."
             exit 1
           fi
 
@@ -71,12 +56,11 @@ jobs:
           ls -lah "$static_dir"
           echo "Built assets:"
           find "$static_dir/assets" -maxdepth 1 -type f -print | sort
-          echo "path=./$static_dir" >> "$GITHUB_OUTPUT"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ steps.static-output.outputs.path }}
+          path: ./dist/client
 
   deploy:
     environment:
