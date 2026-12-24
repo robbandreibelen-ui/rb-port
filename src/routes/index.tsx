@@ -79,7 +79,7 @@ const portfolioGroups: { label: string; items: PortfolioMedia[] }[] = [
     items: [
       { type: "image", src: make6, title: "Lead Fit Scoring & CRM Routing", caption: "AI evaluation → High/Low fit routing" },
       { type: "image", src: make7, title: "Inbound Form → Gemini → Zoho CRM", caption: "Grading, filtering, and Slack alerts" },
-      { databasetype: "video", src: makeVideo, title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
+      { type: "video", src: makeVideo, title: "Lead Fit Scoring & CRM Routing", caption: "Live workflow run-through" },
     ],
   },
   {
