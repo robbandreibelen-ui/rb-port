@@ -52,11 +52,32 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+type Certification = {
+  name: string;
+  issuer: string;
+  date: string;
+  verifyUrl?: string;
+  skills: string[];
+};
+
+// Add only certificates you have finished. While this list is empty,
+// the section and its navigation link stay hidden.
+// Copy this block inside the brackets and remove the // marks:
+//   {
+//     name: "Certificate name",
+//     issuer: "Who issued it",
+//     date: "Month Year",
+//     verifyUrl: "https://...", // delete this line if there is no link
+//     skills: ["Skill one", "Skill two"],
+//   },
+const certifications: Certification[] = [];
+
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Tech Stack", href: "#tech" },
   { label: "Portfolio", href: "#portfolio" },
   { label: "Experience", href: "#experience" },
+  ...(certifications.length > 0 ? [{ label: "Certifications", href: "#certifications" }] : []),
   { label: "Contact", href: "#contact" },
 ];
 
@@ -672,6 +693,51 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Certifications */}
+        {certifications.length > 0 && (
+          <section id="certifications" className="section-padding border-t border-border/50">
+            <div className="container-tight">
+              <div className="mb-12 max-w-2xl">
+                <p className="text-sm font-medium uppercase tracking-widest text-accent">Credentials</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  Certifications
+                </h2>
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {certifications.map((cert) => (
+                  <article
+                    key={`${cert.issuer}-${cert.name}`}
+                    className="glow-hover flex flex-col rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/50"
+                  >
+                    <p className="text-xs font-medium uppercase tracking-widest text-accent">{cert.date}</p>
+                    <h3 className="mt-2 text-lg font-semibold text-foreground">{cert.name}</h3>
+                    <p className="mt-1 text-muted-foreground">{cert.issuer}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {cert.skills.map((skill) => (
+                        <li key={skill} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                    {cert.verifyUrl && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-accent hover:underline"
+                      >
+                        <Link2 size={16} />
+                        Verify
+                      </a>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Contact */}
         <section id="contact" className="section-padding">
