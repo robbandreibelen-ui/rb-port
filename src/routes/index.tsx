@@ -15,6 +15,8 @@ import makeVideo from "@/assets/lead-fit-scoring-crm-routing.mp4";
 import zapier8 from "@/assets/zapier-8.png";
 import zapier9 from "@/assets/zapier-9.png";
 
+import certPython1 from "@/assets/cert-python-programming-1.jpg";
+
 import {
   ArrowDown,
   Bot,
@@ -57,6 +59,7 @@ type Certification = {
   issuer: string;
   date: string;
   verifyUrl?: string;
+  image?: string;
   skills: string[];
 };
 
@@ -70,7 +73,16 @@ type Certification = {
 //     verifyUrl: "https://...", // delete this line if there is no link
 //     skills: ["Skill one", "Skill two"],
 //   },
-const certifications: Certification[] = [];
+const certifications: Certification[] = [
+  {
+    name: "Python Programming 1",
+    issuer: "CodeChum",
+    date: "December 2026",
+    verifyUrl: "https://lpu.codechum.com/certificates/37934",
+    image: certPython1,
+    skills: ["Python"],
+  },
+];
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -711,6 +723,18 @@ function Index() {
                     key={`${cert.issuer}-${cert.name}`}
                     className="glow-hover flex flex-col rounded-2xl border border-border/60 bg-card p-6 transition-colors hover:border-accent/50"
                   >
+                    {cert.image && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveMedia({ type: "image", src: cert.image ?? null, title: cert.name, caption: cert.issuer })
+                        }
+                        className="mb-5 overflow-hidden rounded-xl border border-border/60"
+                        aria-label={`Enlarge certificate: ${cert.name}`}
+                      >
+                        <img src={cert.image} alt={`${cert.name} certificate from ${cert.issuer}`} className="w-full" />
+                      </button>
+                    )}
                     <p className="text-xs font-medium uppercase tracking-widest text-accent">{cert.date}</p>
                     <h3 className="mt-2 text-lg font-semibold text-foreground">{cert.name}</h3>
                     <p className="mt-1 text-muted-foreground">{cert.issuer}</p>
